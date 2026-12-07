@@ -1,0 +1,11 @@
+{
+  "item.artisanslegacy.ore_bundle": "Ore Bundle",
+  "item.artisanslegacy.forestry_bundle": "Forestry Bundle",
+
+
+  "rarity.artisanslegacy.common": "Common",
+  "rarity.artisanslegacy.uncommon": "Uncommon",
+  "rarity.artisanslegacy.rare": "Rare",
+  "rarity.artisanslegacy.epic": "Epic",
+  "rarity.artisanslegacy.legendary": "Legendary"
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "artisanslegacy",
+  "version": "${version}",
+  "name": "Artisan's Legacy",
+  "authors": [
+    "Rachel"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["artisanslegacy.ArtisansLegacy"],
+    "client": ["artisanslegacy.client.ArtisansLegacyClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.4",
+    "java": ">=21"
+  }
+}
