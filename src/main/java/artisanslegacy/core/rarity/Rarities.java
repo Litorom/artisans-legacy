@@ -1,13 +1,14 @@
 package artisanslegacy.core.rarity;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.util.RandomSource;
 
 public final class Rarities {
-    public static final Rarity COMMON = new Rarity("common", ChatFormatting.WHITE);
-    public static final Rarity UNCOMMON = new Rarity("uncommon", ChatFormatting.GREEN);
-    public static final Rarity RARE = new Rarity("rare", ChatFormatting.AQUA);
-    public static final Rarity EPIC = new Rarity("epic", ChatFormatting.LIGHT_PURPLE);
-    public static final Rarity LEGENDARY = new Rarity("legendary", ChatFormatting.GOLD);
+    public static final Rarity COMMON = new Rarity("common", ChatFormatting.WHITE, 0, 0);
+    public static final Rarity UNCOMMON = new Rarity("uncommon", ChatFormatting.GREEN, 0 , 1);
+    public static final Rarity RARE = new Rarity("rare", ChatFormatting.AQUA, 1, 2);
+    public static final Rarity EPIC = new Rarity("epic", ChatFormatting.LIGHT_PURPLE, 2, 3);
+    public static final Rarity LEGENDARY = new Rarity("legendary", ChatFormatting.GOLD, 3, 4);
 
     private Rarities() {
     }
@@ -25,5 +26,31 @@ public final class Rarities {
             case "legendary" -> LEGENDARY;
             default -> null;
         };
+    }
+
+    public static Rarity roll(RandomSource random, Rarity maxTier) {
+        int upperBound;
+        if (maxTier == COMMON) {
+            upperBound = 70;
+        } else if (maxTier == UNCOMMON) {
+            upperBound = 90;
+        } else if (maxTier == RARE) {
+            upperBound = 97;
+        } else if (maxTier == EPIC) {
+            upperBound = 99;
+        } else {
+            upperBound = 100;
+        }
+
+        int roll = random.nextInt(upperBound);
+        if (roll < 70) return COMMON;
+        if (roll < 90) return UNCOMMON;
+        if (roll < 97) return RARE;
+        if (roll < 99) return EPIC;
+        return LEGENDARY;
+    }
+
+    public static Rarity roll(RandomSource random) {
+        return roll(random, LEGENDARY);
     }
 }

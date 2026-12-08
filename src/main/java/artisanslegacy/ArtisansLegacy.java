@@ -1,8 +1,15 @@
 package artisanslegacy;
 
+import artisanslegacy.core.attributes.AttackDamageBonus;
+import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.registry.ItemRegristry;
+import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.Commands;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public final class ArtisansLegacy implements ModInitializer {
 
@@ -12,5 +19,25 @@ public final class ArtisansLegacy implements ModInitializer {
     public void onInitialize() {
         ItemRegristry.initialize();
         RarityRegistry.initialize();
+        QualityRegistry.initialize();
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            dispatcher.register(Commands.literal("al_test_sword")
+                    .requires(source -> source.hasPermission(2))
+                    .executes(context -> {
+                        var player = context.getSource().getPlayerOrException();
+                        var sword = new ItemStack(Items.IRON_SWORD);
+
+                        AttackDamageBonus.roll(
+                                sword, Rarities.RARE, player.getRandom()
+                        );
+
+                        if (!player.addItem(sword)) {
+                            player.drop(sword, false);
+                        }
+
+                        return 1;
+                    }));
+        });
     }
 }
