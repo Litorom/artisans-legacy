@@ -3,6 +3,7 @@ package artisanslegacy.core.attributes;
 import artisanslegacy.core.materials.MaterialRarityCaps;
 import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.core.rarity.Rarity;
+import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
@@ -29,7 +30,8 @@ public final class ToolBonuses {
         }
 
         RandomSource random = player.getRandom();
-        Rarity rarity = Rarities.roll(random, maxTier);
+        double quality = stack.getOrDefault(QualityRegistry.QUALITY, 0.0);
+        Rarity rarity = Rarities.roll(random, maxTier, quality);
 
         if (attack) {
             AttackDamageBonus.roll(stack, rarity, random);

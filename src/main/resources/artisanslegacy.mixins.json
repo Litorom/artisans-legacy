@@ -2,7 +2,14 @@
   "required": true,
   "package": "artisanslegacy.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ResultSlotMixin", "CraftingQuickMoveMixin", "ToolSmithingMixin"],
+  "mixins": [
+    "ResultSlotMixin",
+    "CraftingQuickMoveMixin",
+    "ToolSmithingMixin",
+    "SmeltingQualityMixin",
+    "OreQualityMixin",
+    "CraftingQualityMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

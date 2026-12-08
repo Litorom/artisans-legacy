@@ -29,6 +29,10 @@ public final class Rarities {
     }
 
     public static Rarity roll(RandomSource random, Rarity maxTier) {
+        return roll(random, maxTier, 0.0);
+    }
+
+    public static Rarity roll(RandomSource random, Rarity maxTier, double quality) {
         int upperBound;
         if (maxTier == COMMON) {
             upperBound = 70;
@@ -43,6 +47,10 @@ public final class Rarities {
         }
 
         int roll = random.nextInt(upperBound);
+        // Higher quality makes a second roll more likely. Both draws share the material cap.
+        if (quality > 0.0 && random.nextDouble() * 100.0 < quality) {
+            roll = Math.max(roll, random.nextInt(upperBound));
+        }
         if (roll < 70) return COMMON;
         if (roll < 90) return UNCOMMON;
         if (roll < 97) return RARE;
