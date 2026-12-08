@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "artisanslegacy:ore_bundle",
+    "artisanslegacy:ingot_bundle",
     "artisanslegacy:forestry_bundle"
   ]
 }

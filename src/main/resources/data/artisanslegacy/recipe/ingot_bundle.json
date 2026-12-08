@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:bundle",
+      "components": {
+        "minecraft:bundle_contents": []
+      }
+    },
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "artisanslegacy:ingot_bundle",
+    "count": 1
+  }
+}

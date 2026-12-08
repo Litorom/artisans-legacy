@@ -1,5 +1,6 @@
 {
   "item.artisanslegacy.ore_bundle": "Ore Bundle",
+  "item.artisanslegacy.ingot_bundle": "Ingot Bundle",
   "item.artisanslegacy.forestry_bundle": "Forestry Bundle",
 
 
@@ -10,6 +11,8 @@
   "rarity.artisanslegacy.legendary": "Legendary",
 
   "tooltip.artisanslegacy.ore_bundle.materials": "Can hold raw ores and gems",
+  "tooltip.artisanslegacy.ingot_bundle.materials": "Can hold smelted ores",
+  "tooltip.artisanslegacy.forestry_bundle.materials": "Can hold any wooden logs",
   "tooltip.artisanslegacy.bundle.scroll": "Scroll to inspect stacks",
   "tooltip.artisanslegacy.purity": "Purity: %s/100",
   "tooltip.artisanslegacy.quality": "Quality: %s/100"

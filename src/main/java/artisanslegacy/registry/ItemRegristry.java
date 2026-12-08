@@ -3,6 +3,7 @@ package artisanslegacy.registry;
 import artisanslegacy.ArtisansLegacy;
 import artisanslegacy.bundles.skill.forestry.ForestryBundle;
 import artisanslegacy.bundles.skill.mining.OreBundle;
+import artisanslegacy.bundles.skill.smithing.IngotBundle;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,6 +23,10 @@ public final class ItemRegristry {
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ArtisansLegacy.modID, "forestry_bundle")
     );
+    private static final ResourceKey<Item> INGOT_BUNDLE_KEY = ResourceKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ArtisansLegacy.modID, "ingot_bundle")
+    );
 
     public static final Item ORE_BUNDLE = Registry.register(
             BuiltInRegistries.ITEM,
@@ -37,6 +42,14 @@ public final class ItemRegristry {
             FORESTRY_BUNDLE_KEY,
             new ForestryBundle(new Item.Properties()
                     .setId(FORESTRY_BUNDLE_KEY)
+                    .stacksTo(1)
+                    .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY))
+    );
+    public static final Item INGOT_BUNDLE = Registry.register(
+            BuiltInRegistries.ITEM,
+            INGOT_BUNDLE_KEY,
+            new IngotBundle(new Item.Properties()
+                    .setId(INGOT_BUNDLE_KEY)
                     .stacksTo(1)
                     .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY))
     );

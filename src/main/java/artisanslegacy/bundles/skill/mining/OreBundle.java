@@ -39,13 +39,31 @@ public class OreBundle extends BundleItem {
                 || stack.is(Items.RAW_GOLD)
                 || stack.is(Items.RAW_COPPER)
                 || stack.is(Items.DIAMOND)
-                || stack.is(Items.ANCIENT_DEBRIS)
                 || stack.is(Items.NETHERITE_SCRAP)
                 || stack.is(Items.EMERALD)
                 || stack.is(Items.QUARTZ)
                 || stack.is(Items.LAPIS_LAZULI)
-                || stack.is(Items.COAL);
-                // TODO: Add ore blocks
+                || stack.is(Items.COAL)
+                // Ore blocks
+                || stack.is(Items.IRON_ORE)
+                || stack.is(Items.DEEPSLATE_IRON_ORE)
+                || stack.is(Items.COPPER_ORE)
+                || stack.is(Items.DEEPSLATE_COPPER_ORE)
+                || stack.is(Items.GOLD_ORE)
+                || stack.is(Items.NETHER_GOLD_ORE)
+                || stack.is(Items.DEEPSLATE_GOLD_ORE)
+                || stack.is(Items.DIAMOND_ORE)
+                || stack.is(Items.DEEPSLATE_DIAMOND_ORE)
+                || stack.is(Items.EMERALD_ORE)
+                || stack.is(Items.DEEPSLATE_EMERALD_ORE)
+                || stack.is(Items.COAL_ORE)
+                || stack.is(Items.DEEPSLATE_COAL_ORE)
+                || stack.is(Items.NETHER_QUARTZ_ORE)
+                || stack.is(Items.LAPIS_ORE)
+                || stack.is(Items.DEEPSLATE_LAPIS_ORE)
+                || stack.is(Items.REDSTONE_ORE)
+                || stack.is(Items.DEEPSLATE_REDSTONE_ORE)
+                || stack.is(Items.ANCIENT_DEBRIS);
 
     }
 

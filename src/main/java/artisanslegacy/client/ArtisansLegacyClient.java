@@ -1,6 +1,7 @@
 package artisanslegacy.client;
 
 import artisanslegacy.bundles.skill.mining.OreBundle;
+import artisanslegacy.bundles.skill.smithing.IngotBundle;
 import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.core.rarity.Rarity;
 import artisanslegacy.registry.ItemRegristry;
@@ -21,6 +22,9 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
     public void onInitializeClient() {
         TooltipComponentCallback.EVENT.register(data ->
                 data == OreBundle.EmptyTooltip.INSTANCE ? new EmptyOreBundleTooltip() : null
+        );
+        TooltipComponentCallback.EVENT.register(data ->
+                data == IngotBundle.EmptyTooltip.INSTANCE ? new EmptyIngotBundleTooltip() : null
         );
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             Rarity rarity = Rarities.byId(stack.get(RarityRegistry.RARITY));
@@ -47,7 +51,8 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
         });
         ItemTooltipCallback.EVENT.register((bundle, context, flag, lines) -> {
             if (!bundle.is(ItemRegristry.ORE_BUNDLE)
-                    && !bundle.is(ItemRegristry.FORESTRY_BUNDLE)) {
+                    && !bundle.is(ItemRegristry.FORESTRY_BUNDLE)
+                    && !bundle.is(ItemRegristry.INGOT_BUNDLE)) {
                 return;
             }
 
