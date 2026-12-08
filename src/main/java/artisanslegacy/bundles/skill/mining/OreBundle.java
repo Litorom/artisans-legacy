@@ -22,6 +22,7 @@ public class OreBundle extends BundleItem {
         return stack.is(Items.RAW_IRON)
                 || stack.is(Items.RAW_GOLD)
                 || stack.is(Items.RAW_COPPER)
+                || stack.is(Items.ANCIENT_DEBRIS)
                 || stack.is(Items.NETHERITE_SCRAP);
     }
 

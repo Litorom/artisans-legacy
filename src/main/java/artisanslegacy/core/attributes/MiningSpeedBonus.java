@@ -4,6 +4,7 @@ import artisanslegacy.ArtisansLegacy;
 import artisanslegacy.core.materials.MaterialRarityCaps;
 import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.core.rarity.Rarity;
+import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -27,22 +28,30 @@ public final class MiningSpeedBonus {
     }
 
     public static void roll(
-            ItemStack sword, Rarity rarity, RandomSource random) {
+            ItemStack tool, Rarity rarity, RandomSource random) {
         int min = (int) Math.round(rarity.minBonusStat() * 100);
         int max = (int) Math.round(rarity.maxBonusStat() * 100);
-        double bonus = (min + random.nextInt(max - min + 1)) / 100.0;
+        int range = max - min + 1;
+        int rolled = random.nextInt(range);
 
-        sword.set(RarityRegistry.RARITY, rarity.id());
+        double quality = tool.getOrDefault(QualityRegistry.QUALITY, 0.0);
+        if (quality > 0.0 && random.nextDouble() < quality / 200.0) {
+            rolled = Math.max(rolled, random.nextInt(range));
+        }
+
+        double bonus = (min + rolled) / 100.0;
+
+        tool.set(RarityRegistry.RARITY, rarity.id());
 
         if (bonus == 0) {
             return;
         }
 
-        ItemAttributeModifiers existing = sword.getOrDefault(
+        ItemAttributeModifiers existing = tool.getOrDefault(
                 DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY
         );
 
-        sword.set(DataComponents.ATTRIBUTE_MODIFIERS, existing.withModifierAdded(
+        tool.set(DataComponents.ATTRIBUTE_MODIFIERS, existing.withModifierAdded(
                 Attributes.MINING_EFFICIENCY,
                 new AttributeModifier(
                         MODIFIER_ID, bonus, AttributeModifier.Operation.ADD_VALUE

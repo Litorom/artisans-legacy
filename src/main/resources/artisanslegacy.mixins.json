@@ -8,7 +8,10 @@
     "ToolSmithingMixin",
     "SmeltingQualityMixin",
     "OreQualityMixin",
-    "CraftingQualityMixin"
+    "CraftingQualityMixin",
+    "OrePlacementMixin",
+    "PlacedOreBreakMixin",
+    "NetheriteIngotQualityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,5 +1,6 @@
 package artisanslegacy.mixin;
 
+import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import java.util.Map;
 import net.minecraft.core.component.DataComponents;
@@ -36,6 +37,24 @@ abstract class ToolSmithingMixin {
             CallbackInfoReturnable<ItemStack> callback) {
         ItemStack base = input.base();
         ItemStack result = callback.getReturnValue();
+        if (artisanslegacy$netheriteUpgrades.get(base.getItem()) != result.getItem()) {
+            return;
+        }
+
+        Double baseQuality = base.get(QualityRegistry.QUALITY);
+        Double ingotQuality = input.addition().get(QualityRegistry.QUALITY);
+
+        if (baseQuality != null || ingotQuality != null) {
+            double tool = baseQuality == null ? 25.0 : baseQuality;
+            double ingot = ingotQuality == null ? 25.0 : ingotQuality;
+            double combined = Math.round((tool * 0.75 + ingot * 0.25) * 100.0) / 100.0;
+            result.set(QualityRegistry.QUALITY, combined);
+        }
+
+        if (!base.has(RarityRegistry.RARITY)) {
+            return;
+        }
+
         if (!base.has(RarityRegistry.RARITY)
                 || artisanslegacy$netheriteUpgrades.get(base.getItem()) != result.getItem()) {
             return;

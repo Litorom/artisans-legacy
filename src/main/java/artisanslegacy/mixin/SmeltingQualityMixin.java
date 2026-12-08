@@ -1,9 +1,10 @@
 package artisanslegacy.mixin;
 
+import artisanslegacy.core.materials.GradedOres;
 import artisanslegacy.registry.QualityRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,15 +20,16 @@ abstract class SmeltingQualityMixin {
                     + "Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN")
     )
-    private void artisanslegacy$copyIronQuality(
+    private void artisanslegacy$copyOreQuality(
             SingleRecipeInput input,
             HolderLookup.Provider registries,
             CallbackInfoReturnable<ItemStack> callback) {
-        ItemStack rawIron = input.item();
+        ItemStack ore = input.item();
         ItemStack result = callback.getReturnValue();
 
-        if (rawIron.is(Items.RAW_IRON) && result.is(Items.IRON_INGOT)) {
-            Double quality = rawIron.get(QualityRegistry.QUALITY);
+        Item smeltedItem = GradedOres.smeltedItem(ore.getItem());
+        if (smeltedItem != null && result.is(smeltedItem)) {
+            Double quality = ore.get(QualityRegistry.QUALITY);
             if (quality != null) {
                 result.set(QualityRegistry.QUALITY, quality);
             }
