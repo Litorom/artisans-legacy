@@ -9,6 +9,8 @@
   "rarity.artisanslegacy.epic": "Epic",
   "rarity.artisanslegacy.legendary": "Legendary",
 
-  "tooltip.artisanslegacy.purity": "Quality: %s/100",
+  "tooltip.artisanslegacy.ore_bundle.materials": "Can hold raw ores and gems",
+  "tooltip.artisanslegacy.bundle.scroll": "Scroll to inspect stacks",
+  "tooltip.artisanslegacy.purity": "Purity: %s/100",
   "tooltip.artisanslegacy.quality": "Quality: %s/100"
 }

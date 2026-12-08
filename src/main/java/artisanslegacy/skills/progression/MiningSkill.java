@@ -13,8 +13,8 @@ import net.minecraft.world.entity.player.Player;
 
 public final class MiningSkill {
     private static final int XP_PER_LEVEL = 10;
-    private static final int MAX_LEVEL = 50;
-    private static final int MAX_XP = XP_PER_LEVEL * MAX_LEVEL;
+    public static final int MAX_LEVEL = 50;
+    public static final int MAX_XP = XP_PER_LEVEL * MAX_LEVEL;
 
     private static final AttachmentType<Integer> XP = AttachmentRegistry.create(
             ResourceLocation.fromNamespaceAndPath(ArtisansLegacy.modID, "mining_xp"),
@@ -34,6 +34,15 @@ public final class MiningSkill {
 
     public static double progress(Player player) {
         return level(player) / (double) MAX_LEVEL;
+    }
+
+    public static void setXp(Player player, int xp) {
+        player.setAttached(XP, Math.clamp(xp, 0, MAX_XP));
+    }
+
+    public static void setLevel(Player player, int level) {
+        int boundedLevel = Math.clamp(level, 0, MAX_LEVEL);
+        setXp(player, boundedLevel * XP_PER_LEVEL);
     }
 
     public static void initialize() {

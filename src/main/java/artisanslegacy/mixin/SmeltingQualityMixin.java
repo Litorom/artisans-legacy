@@ -3,8 +3,8 @@ package artisanslegacy.mixin;
 import artisanslegacy.core.materials.GradedOres;
 import artisanslegacy.registry.QualityRegistry;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,6 +29,12 @@ abstract class SmeltingQualityMixin {
 
         Item smeltedItem = GradedOres.smeltedItem(ore.getItem());
         if (smeltedItem != null && result.is(smeltedItem)) {
+            Double purity = ore.get(QualityRegistry.PURITY);
+            if (purity != null) {
+                double refined = purity + (100.0 - purity) * 0.25;
+                double rounded = Math.round(refined * 100.0) / 100.0;
+                result.set(QualityRegistry.PURITY, rounded);
+            }
             Double quality = ore.get(QualityRegistry.QUALITY);
             if (quality != null) {
                 result.set(QualityRegistry.QUALITY, quality);

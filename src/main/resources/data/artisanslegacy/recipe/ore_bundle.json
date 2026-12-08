@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:bundle",
+      "components": {
+        "minecraft:bundle_contents": []
+      }
+    },
+    "minecraft:raw_copper"
+  ],
+  "result": {
+    "id": "artisanslegacy:ore_bundle",
+    "count": 1
+  }
+}

@@ -23,7 +23,10 @@ abstract class OrePlacementMixin {
             double quality = context.getItemInHand().getOrDefault(
                     QualityRegistry.QUALITY, PlacedOreTracker.UNGRADED
             );
-            PlacedOreTracker.record(level, context.getClickedPos(), quality);
+            double purity = context.getItemInHand().getOrDefault(
+                    QualityRegistry.PURITY, PlacedOreTracker.UNGRADED
+            );
+            PlacedOreTracker.record(level, context.getClickedPos(), new PlacedOreTracker.Grade(quality, purity));
         }
     }
 }

@@ -28,6 +28,8 @@ abstract class NetheriteIngotQualityMixin {
         }
 
         double total = 0.0;
+        double totalPurity = 0.0;
+        int purityCount = 0;
         int scrapCount = 0;
         int goldCount = 0;
         boolean hasGradedIngredient = false;
@@ -44,11 +46,24 @@ abstract class NetheriteIngotQualityMixin {
             Double quality = ingredient.get(QualityRegistry.QUALITY);
             hasGradedIngredient |= quality != null;
             total += quality == null ? 25.0 : quality;
+            Double purity = ingredient.get(QualityRegistry.PURITY);
+            if (purity != null) {
+                totalPurity += purity;
+                purityCount++;
+            }
         }
 
-        if (scrapCount == 4 && goldCount == 4 && hasGradedIngredient) {
+        if (scrapCount != 4 || goldCount != 4) {
+            return;
+        }
+
+        if (hasGradedIngredient) {
             double average = Math.round((total / 8.0) * 100.0) / 100.0;
             result.set(QualityRegistry.QUALITY, average);
+        }
+        if (purityCount == 8) {
+            double averagePurity = Math.round((totalPurity / 8.0) * 100.0) / 100.0;
+            result.set(QualityRegistry.PURITY, averagePurity);
         }
     }
 }

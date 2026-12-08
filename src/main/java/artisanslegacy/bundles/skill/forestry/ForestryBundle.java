@@ -1,5 +1,6 @@
 package artisanslegacy.bundles.skill.forestry;
 
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
@@ -28,6 +29,7 @@ public class ForestryBundle extends BundleItem {
                 || stack.is(Items.MANGROVE_LOG)
                 || stack.is(Items.CHERRY_LOG)
                 || stack.is(Items.PALE_OAK_LOG);
+                // I think that's all the logs?
     }
 
     // The player is holding the bundle and clicks an inventory slot.
@@ -36,6 +38,7 @@ public class ForestryBundle extends BundleItem {
             ItemStack bundle, Slot slot, ClickAction action, Player player) {
         ItemStack incoming = slot.getItem();
         if (action == ClickAction.PRIMARY && !incoming.isEmpty() && !accepts(incoming)) {
+            player.playSound(SoundEvents.BUNDLE_INSERT_FAIL, 1.0F, 1.0F);
             return true;
         }
         return super.overrideStackedOnOther(bundle, slot, action, player);
@@ -47,6 +50,7 @@ public class ForestryBundle extends BundleItem {
             ItemStack bundle, ItemStack incoming, Slot slot,
             ClickAction action, Player player, SlotAccess cursor) {
         if (action == ClickAction.PRIMARY && !incoming.isEmpty() && !accepts(incoming)) {
+            player.playSound(SoundEvents.BUNDLE_INSERT_FAIL, 1.0F, 1.0F);
             return true;
         }
         return super.overrideOtherStackedOnMe(bundle, incoming, slot, action, player, cursor);

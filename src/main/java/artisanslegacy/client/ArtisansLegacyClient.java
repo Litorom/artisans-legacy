@@ -1,17 +1,27 @@
 package artisanslegacy.client;
 
+import artisanslegacy.bundles.skill.mining.OreBundle;
 import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.core.rarity.Rarity;
+import artisanslegacy.registry.ItemRegristry;
 import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
-import java.util.Locale;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BundleItem;
+
+import java.util.Locale;
 
 public final class ArtisansLegacyClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        TooltipComponentCallback.EVENT.register(data ->
+                data == OreBundle.EmptyTooltip.INSTANCE ? new EmptyOreBundleTooltip() : null
+        );
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             Rarity rarity = Rarities.byId(stack.get(RarityRegistry.RARITY));
             if (rarity == null || lines.isEmpty()) {
@@ -26,6 +36,52 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
             if (quality != null) {
                 lines.add(Component.translatable("tooltip.artisanslegacy.quality",
                         String.format(Locale.ROOT, "%.2f", quality)));
+            }
+        });
+        ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            Double quality = stack.get(QualityRegistry.PURITY);
+            if (quality != null) {
+                lines.add(Component.translatable("tooltip.artisanslegacy.purity",
+                        String.format(Locale.ROOT, "%.2f", quality)));
+            }
+        });
+        ItemTooltipCallback.EVENT.register((bundle, context, flag, lines) -> {
+            if (!bundle.is(ItemRegristry.ORE_BUNDLE)
+                    && !bundle.is(ItemRegristry.FORESTRY_BUNDLE)) {
+                return;
+            }
+
+            var contents = bundle.get(DataComponents.BUNDLE_CONTENTS);
+            if (contents == null || contents.isEmpty()) {
+                return;
+            }
+
+            var selected = BundleItem.getSelectedItemStack(bundle);
+            if (selected.isEmpty()) {
+                selected = contents.getItemUnsafe(0);
+            }
+            if (contents.size() > 1) {
+                lines.add(Component.translatable("tooltip.artisanslegacy.bundle.scroll")
+                        .withStyle(ChatFormatting.GRAY));
+            }
+
+            lines.add(selected.getHoverName().copy().append(" ×" + selected.getCount()));
+
+            var rarity = Rarities.byId(selected.get(RarityRegistry.RARITY));
+            if (rarity != null) {
+                lines.add(Component.translatable(rarity.translationKey()).withStyle(rarity.color()));
+            }
+
+            Double quality = selected.get(QualityRegistry.QUALITY);
+            if (quality != null) {
+                lines.add(Component.translatable("tooltip.artisanslegacy.quality",
+                        String.format(Locale.ROOT, "%.2f", quality)));
+            }
+
+            Double purity = selected.get(QualityRegistry.PURITY);
+            if (purity != null) {
+                lines.add(Component.translatable("tooltip.artisanslegacy.purity",
+                        String.format(Locale.ROOT, "%.2f", purity)));
             }
         });
     }

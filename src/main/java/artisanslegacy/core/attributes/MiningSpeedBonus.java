@@ -31,15 +31,7 @@ public final class MiningSpeedBonus {
             ItemStack tool, Rarity rarity, RandomSource random) {
         int min = (int) Math.round(rarity.minBonusStat() * 100);
         int max = (int) Math.round(rarity.maxBonusStat() * 100);
-        int range = max - min + 1;
-        int rolled = random.nextInt(range);
-
-        double quality = tool.getOrDefault(QualityRegistry.QUALITY, 0.0);
-        if (quality > 0.0 && random.nextDouble() < quality / 200.0) {
-            rolled = Math.max(rolled, random.nextInt(range));
-        }
-
-        double bonus = (min + rolled) / 100.0;
+        double bonus = StatRolls.roll(tool, rarity, random);
 
         tool.set(RarityRegistry.RARITY, rarity.id());
 

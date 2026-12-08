@@ -31,15 +31,8 @@ public final class AttackDamageBonus {
             ItemStack sword, Rarity rarity, RandomSource random) {
         int min = (int) Math.round(rarity.minBonusStat() * 100);
         int max = (int) Math.round(rarity.maxBonusStat() * 100);
-        int range = max - min + 1;
-        int rolled = random.nextInt(range);
+        double bonus = StatRolls.roll(sword, rarity, random);
 
-        double quality = sword.getOrDefault(QualityRegistry.QUALITY, 0.0);
-        if (quality > 0.0 && random.nextDouble() < quality / 200.0) {
-            rolled = Math.max(rolled, random.nextInt(range));
-        }
-
-        double bonus = (min + rolled) / 100.0;
         sword.set(RarityRegistry.RARITY, rarity.id());
 
         if (bonus == 0) {

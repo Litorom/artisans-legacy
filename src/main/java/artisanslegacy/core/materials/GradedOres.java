@@ -31,6 +31,9 @@ public final class GradedOres {
         if (isGoldOre(state)) {
             return state.is(Blocks.NETHER_GOLD_ORE) ? Items.GOLD_NUGGET : Items.RAW_GOLD;
         }
+        if (state.is(BlockTags.DIAMOND_ORES)) {
+            return Items.DIAMOND;
+        }
         return state.is(Blocks.ANCIENT_DEBRIS) ? Items.ANCIENT_DEBRIS : null;
     }
 

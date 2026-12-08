@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -45,13 +46,17 @@ abstract class OreQualityMixin {
             return;
         }
 
-        Double placedQuality = PlacedOreTracker.get(level, pos);
-        if (placedQuality != null) {
-            if (placedQuality != PlacedOreTracker.UNGRADED) {
-                for (ItemStack drop : callback.getReturnValue()) {
-                    if (drop.is(minedItem) || drop.is(state.getBlock().asItem())) {
-                        drop.set(QualityRegistry.QUALITY, placedQuality);
-                    }
+        PlacedOreTracker.Grade placed = PlacedOreTracker.get(level, pos);
+        if (placed != null) {
+            for (ItemStack drop : callback.getReturnValue()) {
+                if (!drop.is(minedItem) && !drop.is(state.getBlock().asItem())) {
+                    continue;
+                }
+                if (placed.quality() != PlacedOreTracker.UNGRADED) {
+                    drop.set(QualityRegistry.QUALITY, placed.quality());
+                }
+                if (placed.purity() != PlacedOreTracker.UNGRADED) {
+                    drop.set(QualityRegistry.PURITY, placed.purity());
                 }
             }
             return;
@@ -60,6 +65,12 @@ abstract class OreQualityMixin {
         Item oreBlock = state.getBlock().asItem();
         boolean gradeOreBlock = GradedOres.isGoldOre(state);
         Double quality = null;
+        boolean supportsPurity = minedItem == Items.RAW_IRON
+                || minedItem == Items.RAW_COPPER
+                || gradeOreBlock
+                || minedItem == Items.ANCIENT_DEBRIS
+                || minedItem == Items.DIAMOND;
+        Double purity = null;
         for (ItemStack drop : callback.getReturnValue()) {
             if ((drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))
                     && !drop.has(QualityRegistry.QUALITY)) {
@@ -72,6 +83,14 @@ abstract class OreQualityMixin {
                     );
                 }
                 drop.set(QualityRegistry.QUALITY, quality);
+            }
+            if (supportsPurity
+                    && (drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))
+                    && !drop.has(QualityRegistry.PURITY)) {
+                if (purity == null) {
+                    purity = (5500 + player.getRandom().nextInt(4001)) / 100.0;
+                }
+                drop.set(QualityRegistry.PURITY, purity);
             }
         }
     }

@@ -1,7 +1,9 @@
 package artisanslegacy.core.materials;
 
 import artisanslegacy.ArtisansLegacy;
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
 import java.util.Map;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -13,11 +15,25 @@ import net.minecraft.server.level.ServerLevel;
 public final class PlacedOreTracker {
     public static final double UNGRADED = -1.0;
 
-    private static final AttachmentType<Map<String, Double>> PLACED_ORES =
+    public record Grade(double quality, double purity) {
+        private static final Codec<Double> SCORE = Codec.doubleRange(UNGRADED, 100.0);
+        private static final Codec<Grade> GRADED = RecordCodecBuilder.create(instance -> instance.group(
+                SCORE.fieldOf("quality").forGetter(Grade::quality),
+                SCORE.optionalFieldOf("purity", UNGRADED).forGetter(Grade::purity)
+        ).apply(instance, Grade::new));
+
+        // Old worlds saved just a number for each ore position.
+        private static final Codec<Grade> CODEC = Codec.either(SCORE, GRADED).xmap(
+                value -> value.map(quality -> new Grade(quality, UNGRADED), grade -> grade),
+                Either::right
+        );
+    }
+
+    private static final AttachmentType<Map<String, Grade>> PLACED_ORES =
             AttachmentRegistry.createPersistent(
                     ResourceLocation.fromNamespaceAndPath(
                             ArtisansLegacy.modID, "placed_ores"),
-                    Codec.unboundedMap(Codec.STRING, Codec.doubleRange(-1.0, 100.0))
+                    Codec.unboundedMap(Codec.STRING, Grade.CODEC)
             );
 
     private PlacedOreTracker() {
@@ -26,16 +42,16 @@ public final class PlacedOreTracker {
     public static void initialize() {
     }
 
-    public static Double get(ServerLevel level, BlockPos pos) {
+    public static Grade get(ServerLevel level, BlockPos pos) {
         return level.getChunkAt(pos)
                 .getAttachedOrElse(PLACED_ORES, Map.of())
                 .get(key(pos));
     }
 
-    public static void record(ServerLevel level, BlockPos pos, double quality) {
+    public static void record(ServerLevel level, BlockPos pos, Grade grade) {
         var chunk = level.getChunkAt(pos);
         var entries = new HashMap<>(chunk.getAttachedOrElse(PLACED_ORES, Map.of()));
-        entries.put(key(pos), quality);
+        entries.put(key(pos), grade);
         chunk.setAttached(PLACED_ORES, Map.copyOf(entries));
         chunk.markUnsaved();
     }
