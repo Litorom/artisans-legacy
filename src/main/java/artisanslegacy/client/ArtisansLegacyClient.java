@@ -2,18 +2,22 @@ package artisanslegacy.client;
 
 import artisanslegacy.bundles.skill.mining.OreBundle;
 import artisanslegacy.bundles.skill.smithing.IngotBundle;
+import artisanslegacy.client.gui.screen.SkillTreeScreen;
 import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.core.rarity.Rarity;
 import artisanslegacy.registry.ItemRegristry;
 import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BundleItem;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.Locale;
 
@@ -87,6 +91,15 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
             if (purity != null) {
                 lines.add(Component.translatable("tooltip.artisanslegacy.purity",
                         String.format(Locale.ROOT, "%.2f", purity)));
+            }
+        });
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.player != null && client.screen == null) {
+                if (GLFW.glfwGetKey(client.getWindow().getWindow(),
+                        GLFW.GLFW_KEY_K) == GLFW.GLFW_PRESS) {
+                    client.setScreen(new SkillTreeScreen());
+                }
             }
         });
     }
