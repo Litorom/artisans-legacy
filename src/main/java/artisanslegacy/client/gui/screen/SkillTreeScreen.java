@@ -1,5 +1,6 @@
 package artisanslegacy.client.gui.screen;
 
+import artisanslegacy.client.gui.skill.MiningSkillTree;
 import artisanslegacy.client.gui.skill.SkillNode;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,40 +16,32 @@ import java.util.List;
 public class SkillTreeScreen extends Screen {
     private int scrollX = 0;
     private int scrollY = 0;
-    private final List<SkillNode> nodes = List.of(
-            new SkillNode(
-                    "mining",
-                    null,
-                    Items.IRON_PICKAXE,
-                    1, 0,
-                    true,
-                    List.of(
-                            Component.literal("Mining"),
-                            Component.literal("Level 1")
-                    )
-            ),
-            new SkillNode(
-                    "ore_extraction",
-                    "mining",
-                    Items.IRON_ORE,
-                    0, 1,
-                    false,
-                    List.of(
-                            Component.literal("Ore Extraction"),
-                            Component.literal("Locked")
-                    )
-            ),
-            new SkillNode("excavation",
-                    "mining",
-                    Items.STONE,
-                    2, 1,
-                    false,
-                    List.of(
-                            Component.literal("Excavation"),
-                            Component.literal("Locked")
-                    )
-            )
-    );
+
+    private static final int PANEL_WIDTH = 240;
+    private static final int PANEL_HEIGHT = 160;
+
+    private static final int COLUMN_WIDTH = PANEL_WIDTH / 3;
+    private static final int ROW_HEIGHT = PANEL_HEIGHT / 2;
+
+    private static final ResourceLocation BACKGROUND_TEXTURE =
+            ResourceLocation.withDefaultNamespace(
+                    "textures/block/stone.png"
+            );
+
+    private static final ResourceLocation WINDOW_TEXTURE =
+            ResourceLocation.withDefaultNamespace(
+                    "textures/gui/advancements/window.png"
+            );
+
+    private static final int WINDOW_TEXTURE_WIDTH = 252;
+    private static final int WINDOW_TEXTURE_HEIGHT = 140;
+
+    private static final int BORDER_LEFT = 8;
+    private static final int BORDER_RIGHT = 8;
+    private static final int BORDER_TOP = 18;
+    private static final int BORDER_BOTTOM = 8;
+
+    private final List<SkillNode> nodes = MiningSkillTree.NODES;
 
     public SkillTreeScreen() {
         super(Component.literal("Artisan's Legacy"));
@@ -78,6 +71,7 @@ public class SkillTreeScreen extends Screen {
     }
 
     private SkillNode findNode(String id) {
+
         for (SkillNode node : nodes) {
             if (node.id().equals(id)) {
                 return node;
@@ -85,6 +79,141 @@ public class SkillTreeScreen extends Screen {
         }
         return null;
     }
+
+    private void renderTreeBackground(
+            GuiGraphics graphics,
+            int panelX,
+            int panelY
+    ) {
+        int tileSize = 16;
+
+        int offsetX = Math.floorMod(scrollX, tileSize);
+        int offsetY = Math.floorMod(scrollY, tileSize);
+
+        for (int x = -offsetX; x < PANEL_WIDTH; x += tileSize) {
+            for (int y = -offsetY; y < PANEL_HEIGHT; y += tileSize) {
+                graphics.blit(
+                        RenderType::guiTextured,
+                        BACKGROUND_TEXTURE,
+                        panelX + x,
+                        panelY + y,
+                        0, 0,
+                        tileSize, tileSize,
+                        16, 16
+                );
+            }
+        }
+    }
+
+    private void drawWindowSlice(
+            GuiGraphics graphics,
+            int x, int y,
+            int width, int height,
+            int u, int v,
+            int regionWidth, int regionHeight
+    ) {
+        graphics.blit(
+                RenderType::guiTextured,
+                WINDOW_TEXTURE,
+                x, y,
+                u, v,
+                width, height,
+                regionWidth, regionHeight,
+                256, 256
+        );
+    }
+
+    private void renderWindow(
+            GuiGraphics graphics,
+            int x, int y,
+            int width, int height
+    ) {
+        int left = BORDER_LEFT;
+        int right = BORDER_RIGHT;
+        int top = BORDER_TOP;
+        int bottom = BORDER_BOTTOM;
+
+        int sourceMiddleWidth =
+                WINDOW_TEXTURE_WIDTH - left - right;
+
+        int sourceMiddleHeight =
+                WINDOW_TEXTURE_HEIGHT - top - bottom;
+
+        int middleWidth = width - left - right;
+        int middleHeight = height - top - bottom;
+
+        int rightX = x + width - right;
+        int bottomY = y + height - bottom;
+
+        int sourceRight = WINDOW_TEXTURE_WIDTH - right;
+        int sourceBottom = WINDOW_TEXTURE_HEIGHT - bottom;
+
+        // Top-left corner
+        drawWindowSlice(graphics,
+                x, y, left, top,
+                0, 0, left, top);
+
+        // Top edge
+        drawWindowSlice(graphics,
+                x + left, y, middleWidth, top,
+                left, 0, sourceMiddleWidth, top);
+
+        // Top-right corner
+        drawWindowSlice(graphics,
+                rightX, y, right, top,
+                sourceRight, 0, right, top);
+
+        // Left edge
+        drawWindowSlice(graphics,
+                x, y + top,
+                left, middleHeight,
+                0, top,
+                left, sourceMiddleHeight);
+
+        // Center
+        drawWindowSlice(graphics,
+                x + left, y + top,
+                middleWidth, middleHeight,
+                left, top,
+                sourceMiddleWidth, sourceMiddleHeight);
+
+        // Right edge
+        drawWindowSlice(graphics,
+                rightX, y + top,
+                right, middleHeight,
+                sourceRight, top,
+                right, sourceMiddleHeight);
+
+        // Bottom-left corner
+        drawWindowSlice(graphics,
+                x, bottomY, left, bottom,
+                0, sourceBottom, left, bottom);
+
+        // Bottom edge
+        drawWindowSlice(graphics,
+                x + left, bottomY, middleWidth, bottom,
+                left, sourceBottom, sourceMiddleWidth, bottom);
+
+        // Bottom-right corner
+        drawWindowSlice(graphics,
+                rightX, bottomY, right, bottom,
+                sourceRight, sourceBottom, right, bottom);
+    }
+
+    private int getTreeHeight() {
+        int maxRow = -1;
+
+        for (SkillNode node : nodes) {
+            maxRow = Math.max(maxRow, node.row());
+        }
+
+        return (maxRow + 1) * ROW_HEIGHT;
+    }
+
+    private int getMaxScrollY() {
+        return Math.max(0, getTreeHeight() - PANEL_HEIGHT);
+    }
+
 
     @Override
     public void render(
@@ -98,8 +227,8 @@ public class SkillTreeScreen extends Screen {
         int panelWidth = 240;
         int panelHeight = 160;
 
-        int panelX = (width - panelWidth) / 2;
-        int panelY = (height - panelHeight) / 2;
+        int panelX = (width - PANEL_WIDTH) / 2;
+        int panelY = (height - PANEL_HEIGHT) / 2;
 
         int columnWidth = panelWidth / 3;
         int rowHeight = panelHeight / 2;
@@ -107,11 +236,12 @@ public class SkillTreeScreen extends Screen {
         graphics.fill(
                 panelX,
                 panelY,
-                panelX + panelWidth,
-                panelY + panelHeight,
+                panelX + PANEL_WIDTH,
+                panelY + PANEL_HEIGHT,
                 0xFF333333
         );
 
+        renderTreeBackground(graphics, panelX, panelY);
 
         graphics.enableScissor(
                 panelX,
@@ -147,12 +277,23 @@ public class SkillTreeScreen extends Screen {
 
             // Calculate connection midpoint
             int branchY = (parentY + nodeY) / 2;
-            int lineColor = 0xFFAAAAAA;
+            int lineColor = 0xFFFFFFFF;
+            int outlineColor = 0xFF000000;
 
             // Draw connections
+            graphics.vLine(parentX - 1, parentY, branchY, outlineColor);
+            graphics.vLine(parentX + 1, parentY, branchY, outlineColor);
+
+            graphics.hLine(parentX, nodeX, branchY - 1, outlineColor);
+            graphics.hLine(parentX, nodeX, branchY + 1, outlineColor);
+
+            graphics.vLine(nodeX - 1, branchY, nodeY, outlineColor);
+            graphics.vLine(nodeX + 1, branchY, nodeY, outlineColor);
             graphics.vLine(parentX, parentY, branchY, lineColor);
             graphics.hLine(parentX, nodeX, branchY, lineColor);
             graphics.vLine(nodeX, branchY, nodeY, lineColor);
+
+
         }
 
         boolean insidePanel =
@@ -199,6 +340,14 @@ public class SkillTreeScreen extends Screen {
 
         graphics.disableScissor();
 
+        renderWindow(
+                graphics,
+                panelX - BORDER_LEFT,
+                panelY - BORDER_TOP,
+                PANEL_WIDTH + BORDER_LEFT + BORDER_RIGHT,
+                PANEL_HEIGHT + BORDER_TOP + BORDER_BOTTOM
+        );
+
         if (hoveredNode != null) {
             graphics.renderComponentTooltip(
                     font,
@@ -225,7 +374,23 @@ public class SkillTreeScreen extends Screen {
             double scrollX,
             double scrollY
     ) {
-        this.scrollY -= (int) (scrollY * 12);
+        int panelX = (width - PANEL_WIDTH) / 2;
+        int panelY = (height - PANEL_HEIGHT) / 2;
+
+        if (mouseX < panelX
+                || mouseX >= panelX + PANEL_WIDTH
+                || mouseY < panelY
+                || mouseY >= panelY + PANEL_HEIGHT) {
+            return super.mouseScrolled(
+                    mouseX, mouseY, scrollX, scrollY
+            );
+        }
+        this.scrollY = Math.clamp(
+                this.scrollY - (int) (scrollY * 12),
+                0,
+                getMaxScrollY()
+        );
+
         return true;
     }
 }
