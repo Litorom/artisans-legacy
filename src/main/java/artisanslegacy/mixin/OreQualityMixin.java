@@ -69,7 +69,11 @@ abstract class OreQualityMixin {
                 || minedItem == Items.RAW_COPPER
                 || gradeOreBlock
                 || minedItem == Items.ANCIENT_DEBRIS
-                || minedItem == Items.DIAMOND;
+                || minedItem == Items.DIAMOND
+                || minedItem == Items.REDSTONE
+                || minedItem == Items.COAL
+                || minedItem == Items.QUARTZ
+                || minedItem == Items.EMERALD;
         Double purity = null;
         for (ItemStack drop : callback.getReturnValue()) {
             if ((drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))

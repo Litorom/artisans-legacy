@@ -34,6 +34,18 @@ public final class GradedOres {
         if (state.is(BlockTags.DIAMOND_ORES)) {
             return Items.DIAMOND;
         }
+        if (state.is(BlockTags.EMERALD_ORES)) {
+            return Items.EMERALD;
+        }
+        if (state.is(BlockTags.REDSTONE_ORES)) {
+            return Items.REDSTONE;
+        }
+        if (state.is(BlockTags.COAL_ORES)) {
+            return Items.COAL;
+        }
+        if (state.is(Blocks.NETHER_QUARTZ_ORE)) {
+            return Items.QUARTZ;
+        }
         return state.is(Blocks.ANCIENT_DEBRIS) ? Items.ANCIENT_DEBRIS : null;
     }
 
