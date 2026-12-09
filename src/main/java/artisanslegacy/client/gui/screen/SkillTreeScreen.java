@@ -23,6 +23,12 @@ public class SkillTreeScreen extends Screen {
     private static final int COLUMN_WIDTH = PANEL_WIDTH / 3;
     private static final int ROW_HEIGHT = PANEL_HEIGHT / 2;
 
+    private static final int SIDE_PANEL_WIDTH = 120;
+    private static final int PANEL_GAP = 6;
+
+    private static final int CONTENT_WIDTH =
+            PANEL_WIDTH + PANEL_GAP + SIDE_PANEL_WIDTH;
+
     private static final ResourceLocation BACKGROUND_TEXTURE =
             ResourceLocation.withDefaultNamespace(
                     "textures/block/stone.png"
@@ -200,6 +206,31 @@ public class SkillTreeScreen extends Screen {
                 sourceRight, sourceBottom, right, bottom);
     }
 
+    private void renderSidePanel(
+            GuiGraphics graphics,
+            int panelX,
+            int panelY
+    ) {
+        int x = panelX + PANEL_WIDTH + PANEL_GAP;
+        int y = panelY;
+
+        graphics.fill(
+                x, y,
+                x + SIDE_PANEL_WIDTH,
+                y + PANEL_HEIGHT,
+                0xFFC6C6C6
+        );
+
+        graphics.drawString(
+                font,
+                Component.literal("Profession Info"),
+                x + 8,
+                y + 8,
+                0xFF404040,
+                false
+        );
+    }
+
     private int getTreeHeight() {
         int maxRow = -1;
 
@@ -227,7 +258,7 @@ public class SkillTreeScreen extends Screen {
         int panelWidth = 240;
         int panelHeight = 160;
 
-        int panelX = (width - PANEL_WIDTH) / 2;
+        int panelX = (width - CONTENT_WIDTH) / 2;
         int panelY = (height - PANEL_HEIGHT) / 2;
 
         int columnWidth = panelWidth / 3;
@@ -344,9 +375,11 @@ public class SkillTreeScreen extends Screen {
                 graphics,
                 panelX - BORDER_LEFT,
                 panelY - BORDER_TOP,
-                PANEL_WIDTH + BORDER_LEFT + BORDER_RIGHT,
+                CONTENT_WIDTH + BORDER_LEFT + BORDER_RIGHT,
                 PANEL_HEIGHT + BORDER_TOP + BORDER_BOTTOM
         );
+
+        renderSidePanel(graphics, panelX, panelY);
 
         if (hoveredNode != null) {
             graphics.renderComponentTooltip(
