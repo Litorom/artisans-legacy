@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 import java.util.List;
 
@@ -23,8 +22,15 @@ public class SkillTreeScreen extends Screen {
     private static final int COLUMN_WIDTH = PANEL_WIDTH / 3;
     private static final int ROW_HEIGHT = PANEL_HEIGHT / 2;
 
+    private static final int BORDER_LEFT = 8;
+    private static final int BORDER_RIGHT = 8;
+    private static final int BORDER_TOP = 18;
+    private static final int BORDER_BOTTOM = 8;
+
+    private static final int DIVIDER_WIDTH = 8;
+    private static final int INNER_EDGE_WIDTH = 4;
     private static final int SIDE_PANEL_WIDTH = 120;
-    private static final int PANEL_GAP = 6;
+    private static final int PANEL_GAP = DIVIDER_WIDTH;
 
     private static final int CONTENT_WIDTH =
             PANEL_WIDTH + PANEL_GAP + SIDE_PANEL_WIDTH;
@@ -41,11 +47,6 @@ public class SkillTreeScreen extends Screen {
 
     private static final int WINDOW_TEXTURE_WIDTH = 252;
     private static final int WINDOW_TEXTURE_HEIGHT = 140;
-
-    private static final int BORDER_LEFT = 8;
-    private static final int BORDER_RIGHT = 8;
-    private static final int BORDER_TOP = 18;
-    private static final int BORDER_BOTTOM = 8;
 
     private final List<SkillNode> nodes = MiningSkillTree.NODES;
 
@@ -206,6 +207,116 @@ public class SkillTreeScreen extends Screen {
                 sourceRight, sourceBottom, right, bottom);
     }
 
+    private void renderWindowExtension(
+            GuiGraphics graphics,
+            int panelX,
+            int panelY
+    ) {
+        int x = panelX + PANEL_WIDTH;
+        int y = panelY - BORDER_TOP;
+
+        int extensionWidth = PANEL_GAP + SIDE_PANEL_WIDTH;
+        int rightX = x + extensionWidth;
+        int bottomY = panelY + PANEL_HEIGHT;
+
+        int sourceRight = WINDOW_TEXTURE_WIDTH - BORDER_RIGHT;
+        int sourceBottom = WINDOW_TEXTURE_HEIGHT - BORDER_BOTTOM;
+
+        int sourceMiddleWidth =
+                WINDOW_TEXTURE_WIDTH - BORDER_LEFT - BORDER_RIGHT;
+
+        int sourceMiddleHeight =
+                WINDOW_TEXTURE_HEIGHT - BORDER_TOP - BORDER_BOTTOM;
+
+        drawWindowSlice(graphics,
+                x, y,
+                extensionWidth, BORDER_TOP,
+                BORDER_LEFT, 0,
+                sourceMiddleWidth, BORDER_TOP);
+
+        drawWindowSlice(graphics,
+                rightX, y,
+                BORDER_RIGHT, BORDER_TOP,
+                sourceRight, 0,
+                BORDER_RIGHT, BORDER_TOP);
+
+        drawWindowSlice(graphics,
+                x, bottomY,
+                extensionWidth, BORDER_BOTTOM,
+                BORDER_LEFT, sourceBottom,
+                sourceMiddleWidth, BORDER_BOTTOM);
+
+        drawWindowSlice(graphics,
+                rightX, bottomY,
+                BORDER_RIGHT, BORDER_BOTTOM,
+                sourceRight, sourceBottom,
+                BORDER_RIGHT, BORDER_BOTTOM);
+
+        drawWindowSlice(graphics,
+                rightX, panelY,
+                BORDER_RIGHT, PANEL_HEIGHT,
+                sourceRight, BORDER_TOP,
+                BORDER_RIGHT, sourceMiddleHeight);
+
+        drawWindowSlice(graphics,
+                x, panelY - 1,
+                extensionWidth, PANEL_HEIGHT + 1,
+                16, 6,
+                16, 8);
+    }
+
+    private void renderDivider(
+            GuiGraphics graphics,
+            int x, int y,
+            int height
+    ) {
+        int sourceHeight =
+                WINDOW_TEXTURE_HEIGHT
+                        - BORDER_TOP
+                        - BORDER_BOTTOM;
+
+        // Right-facing border of the skill tree
+        drawWindowSlice(
+                graphics,
+                x, y,
+                INNER_EDGE_WIDTH, height,
+                WINDOW_TEXTURE_WIDTH - BORDER_RIGHT,
+                BORDER_TOP,
+                INNER_EDGE_WIDTH, sourceHeight
+        );
+
+        // Left-facing border of the information panel
+        drawWindowSlice(
+                graphics,
+                x + INNER_EDGE_WIDTH, y,
+                INNER_EDGE_WIDTH, height,
+                BORDER_LEFT - INNER_EDGE_WIDTH,
+                BORDER_TOP,
+                INNER_EDGE_WIDTH, sourceHeight
+        );
+    }
+
+    private void renderSplitWindow(
+            GuiGraphics graphics,
+            int panelX,
+            int panelY
+    ) {
+        renderWindow(
+                graphics,
+                panelX - BORDER_LEFT,
+                panelY - BORDER_TOP,
+                PANEL_WIDTH + BORDER_LEFT + BORDER_RIGHT,
+                PANEL_HEIGHT + BORDER_TOP + BORDER_BOTTOM
+        );
+
+        renderDivider(
+                graphics,
+                panelX + PANEL_WIDTH,
+                panelY,
+                PANEL_HEIGHT
+        );
+    }
+
     private void renderSidePanel(
             GuiGraphics graphics,
             int panelX,
@@ -214,16 +325,11 @@ public class SkillTreeScreen extends Screen {
         int x = panelX + PANEL_WIDTH + PANEL_GAP;
         int y = panelY;
 
-        graphics.fill(
-                x, y,
-                x + SIDE_PANEL_WIDTH,
-                y + PANEL_HEIGHT,
-                0xFFC6C6C6
-        );
+        renderWindowExtension(graphics, panelX, panelY);
 
         graphics.drawString(
                 font,
-                Component.literal("Profession Info"),
+                Component.literal("Tree Info"),
                 x + 8,
                 y + 8,
                 0xFF404040,
@@ -244,7 +350,6 @@ public class SkillTreeScreen extends Screen {
     private int getMaxScrollY() {
         return Math.max(0, getTreeHeight() - PANEL_HEIGHT);
     }
-
 
     @Override
     public void render(
@@ -272,14 +377,15 @@ public class SkillTreeScreen extends Screen {
                 0xFF333333
         );
 
-        renderTreeBackground(graphics, panelX, panelY);
-
         graphics.enableScissor(
                 panelX,
                 panelY,
                 panelX + panelWidth,
                 panelY + panelHeight
         );
+
+        renderTreeBackground(graphics, panelX, panelY);
+
         for (SkillNode node : nodes) {
 
             if (node.parentId() == null) {
@@ -371,13 +477,7 @@ public class SkillTreeScreen extends Screen {
 
         graphics.disableScissor();
 
-        renderWindow(
-                graphics,
-                panelX - BORDER_LEFT,
-                panelY - BORDER_TOP,
-                CONTENT_WIDTH + BORDER_LEFT + BORDER_RIGHT,
-                PANEL_HEIGHT + BORDER_TOP + BORDER_BOTTOM
-        );
+        renderSplitWindow(graphics, panelX, panelY);
 
         renderSidePanel(graphics, panelX, panelY);
 
