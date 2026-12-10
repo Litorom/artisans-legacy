@@ -3,6 +3,7 @@ package artisanslegacy.registry;
 import artisanslegacy.ArtisansLegacy;
 import artisanslegacy.items.skill.forestry.ForestryBundle;
 import artisanslegacy.items.skill.mining.OreBundle;
+import artisanslegacy.items.skill.mining.ProspectingLens;
 import artisanslegacy.items.skill.smithing.IngotBundle;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -26,6 +27,10 @@ public final class ItemRegristry {
     private static final ResourceKey<Item> INGOT_BUNDLE_KEY = ResourceKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ArtisansLegacy.modID, "ingot_bundle")
+    );
+    private static final ResourceKey<Item> PROSPECTING_LENS_KEY = ResourceKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ArtisansLegacy.modID, "prospecting_lens")
     );
 
     public static final Item ORE_BUNDLE = Registry.register(
@@ -52,6 +57,14 @@ public final class ItemRegristry {
                     .setId(INGOT_BUNDLE_KEY)
                     .stacksTo(1)
                     .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY))
+    );
+    public static final Item PROSPECTING_LENS = Registry.register(
+            BuiltInRegistries.ITEM,
+            PROSPECTING_LENS_KEY,
+            new ProspectingLens(new Item.Properties()
+                    .setId(PROSPECTING_LENS_KEY)
+                    .stacksTo(1)
+            )
     );
 
     public static void initialize() {

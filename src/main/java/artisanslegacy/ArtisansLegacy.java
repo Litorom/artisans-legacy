@@ -1,5 +1,6 @@
 package artisanslegacy;
 
+import artisanslegacy.networking.ProspectingNetworking;
 import artisanslegacy.registry.CommandRegristry;
 import artisanslegacy.registry.ItemRegristry;
 import artisanslegacy.registry.QualityRegistry;
@@ -17,6 +18,8 @@ public final class ArtisansLegacy implements ModInitializer {
         RarityRegistry.initialize();
         QualityRegistry.initialize();
         CommandRegristry.initialize();
+
+        ProspectingNetworking.initialize();
 
         // TODO: Finish Skills trees
         // TODO: Make SkillRegistry and move this to said class
