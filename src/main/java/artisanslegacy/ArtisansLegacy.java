@@ -1,5 +1,7 @@
 package artisanslegacy;
 
+import artisanslegacy.core.materials.PlacedOreTracker;
+import artisanslegacy.core.materials.PlacedStorageTracker;
 import artisanslegacy.networking.ProspectingNetworking;
 import artisanslegacy.registry.CommandRegristry;
 import artisanslegacy.registry.ItemRegristry;
@@ -18,6 +20,9 @@ public final class ArtisansLegacy implements ModInitializer {
         RarityRegistry.initialize();
         QualityRegistry.initialize();
         CommandRegristry.initialize();
+
+        PlacedOreTracker.initialize();
+        PlacedStorageTracker.initialize();
 
         ProspectingNetworking.initialize();
 

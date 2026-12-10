@@ -7,7 +7,7 @@ import net.minecraft.world.item.Items;
 
 import java.util.Set;
 
-public class MaterialDefaults {
+public final class MaterialDefaults {
 
     public static final double QUALITY = 50.0;
     public static final double PURITY = 50.0;
@@ -31,7 +31,22 @@ public class MaterialDefaults {
             Items.REDSTONE,
             Items.COAL,
             Items.QUARTZ,
-            Items.ANCIENT_DEBRIS
+            Items.ANCIENT_DEBRIS,
+
+            Items.RAW_IRON_BLOCK,
+            Items.RAW_COPPER_BLOCK,
+            Items.RAW_GOLD_BLOCK,
+
+            Items.IRON_BLOCK,
+            Items.COPPER_BLOCK,
+            Items.GOLD_BLOCK,
+            Items.NETHERITE_BLOCK,
+
+            Items.DIAMOND_BLOCK,
+            Items.EMERALD_BLOCK,
+            Items.LAPIS_BLOCK,
+            Items.REDSTONE_BLOCK,
+            Items.COAL_BLOCK
     );
 
     public static boolean isMaterial(ItemStack stack) {
@@ -46,5 +61,8 @@ public class MaterialDefaults {
         return isMaterial(stack)
                 ? stack.getOrDefault(QualityRegistry.PURITY, PURITY)
                 : stack.get(QualityRegistry.PURITY);
+    }
+
+    private MaterialDefaults() {
     }
 }
