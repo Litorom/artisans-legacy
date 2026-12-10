@@ -73,6 +73,7 @@ abstract class OreQualityMixin {
                 || minedItem == Items.REDSTONE
                 || minedItem == Items.COAL
                 || minedItem == Items.QUARTZ
+                || minedItem == Items.LAPIS_LAZULI
                 || minedItem == Items.EMERALD;
         Double purity = null;
         for (ItemStack drop : callback.getReturnValue()) {

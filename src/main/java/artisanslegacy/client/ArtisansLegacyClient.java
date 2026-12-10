@@ -1,7 +1,7 @@
 package artisanslegacy.client;
 
-import artisanslegacy.bundles.skill.mining.OreBundle;
-import artisanslegacy.bundles.skill.smithing.IngotBundle;
+import artisanslegacy.items.skill.mining.OreBundle;
+import artisanslegacy.items.skill.smithing.IngotBundle;
 import artisanslegacy.client.gui.screen.SkillTreeScreen;
 import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.core.rarity.Rarity;
@@ -13,7 +13,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BundleItem;

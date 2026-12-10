@@ -1,9 +1,9 @@
 package artisanslegacy.registry;
 
 import artisanslegacy.ArtisansLegacy;
-import artisanslegacy.bundles.skill.forestry.ForestryBundle;
-import artisanslegacy.bundles.skill.mining.OreBundle;
-import artisanslegacy.bundles.skill.smithing.IngotBundle;
+import artisanslegacy.items.skill.forestry.ForestryBundle;
+import artisanslegacy.items.skill.mining.OreBundle;
+import artisanslegacy.items.skill.smithing.IngotBundle;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;

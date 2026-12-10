@@ -1,4 +1,4 @@
-package artisanslegacy.bundles.skill.mining;
+package artisanslegacy.items.skill.mining;
 
 import java.util.Optional;
 import net.minecraft.sounds.SoundEvents;
