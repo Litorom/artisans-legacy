@@ -95,13 +95,13 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
         });
 
         // TODO: SKill tree UI
-        /*ClientTickEvents.END_CLIENT_TICK.register(client -> {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player != null && client.screen == null) {
                 if (GLFW.glfwGetKey(client.getWindow().getWindow(),
                         GLFW.GLFW_KEY_K) == GLFW.GLFW_PRESS) {
                     client.setScreen(new SkillTreeScreen());
                 }
             }
-        });*/
+        });
     }
 }
