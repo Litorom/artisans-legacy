@@ -1,7 +1,6 @@
 package artisanslegacy.mixin;
 
-import artisanslegacy.core.materials.GradedOres;
-import artisanslegacy.core.materials.PlacedOreTracker;
+import artisanslegacy.core.materials.*;
 import artisanslegacy.registry.QualityRegistry;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
@@ -27,6 +26,19 @@ abstract class OrePlacementMixin {
                     QualityRegistry.PURITY, PlacedOreTracker.UNGRADED
             );
             PlacedOreTracker.record(level, context.getClickedPos(), new PlacedOreTracker.Grade(quality, purity));
+        }
+        if (callback.getReturnValueZ()
+                && context.getLevel() instanceof ServerLevel level
+                && MaterialCompression.isStorageBlock(state.getBlock().asItem())) {
+
+            double quality = MaterialDefaults.getQuality(context.getItemInHand());
+            double purity = MaterialDefaults.getPurity(context.getItemInHand());
+
+            PlacedStorageTracker.record(
+                    level,
+                    context.getClickedPos(),
+                    new PlacedStorageTracker.Grade(quality, purity)
+            );
         }
     }
 }

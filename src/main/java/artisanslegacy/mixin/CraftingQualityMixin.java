@@ -2,6 +2,7 @@ package artisanslegacy.mixin;
 
 import artisanslegacy.core.attributes.PurityDurability;
 import artisanslegacy.core.materials.MaterialCompression;
+import artisanslegacy.core.materials.MaterialDefaults;
 import artisanslegacy.registry.QualityRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
@@ -18,7 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ShapedRecipe.class)
 abstract class CraftingQualityMixin {
     @Unique
-    private static final double artisanslegacy$ungradedMaterialQuality = 25.0;
+    private static final double artisanslegacy$ungradedMaterialQuality =
+            MaterialDefaults.QUALITY;
 
     @Inject(
             method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;"

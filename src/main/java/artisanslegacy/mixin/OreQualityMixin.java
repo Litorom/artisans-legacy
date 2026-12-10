@@ -1,7 +1,9 @@
 package artisanslegacy.mixin;
 
 import artisanslegacy.core.materials.GradedOres;
+import artisanslegacy.core.materials.MaterialCompression;
 import artisanslegacy.core.materials.PlacedOreTracker;
+import artisanslegacy.core.materials.PlacedStorageTracker;
 import artisanslegacy.core.quality.MiningQuality;
 import artisanslegacy.registry.QualityRegistry;
 import java.util.List;
@@ -41,6 +43,22 @@ abstract class OreQualityMixin {
             return;
         }
 
+        if (MaterialCompression.isStorageBlock(state.getBlock().asItem())) {
+            PlacedStorageTracker.Grade storage =
+                    PlacedStorageTracker.get(level, pos);
+
+            if (storage != null) {
+                for (ItemStack drop : callback.getReturnValue()) {
+                    if (drop.is(state.getBlock().asItem())) {
+                        drop.set(QualityRegistry.QUALITY, storage.quality());
+                        drop.set(QualityRegistry.PURITY, storage.purity());
+                    }
+                }
+            }
+
+            return;
+        }
+
         Item minedItem = GradedOres.minedItem(state);
         if (minedItem == null) {
             return;
@@ -77,8 +95,7 @@ abstract class OreQualityMixin {
                 || minedItem == Items.EMERALD;
         Double purity = null;
         for (ItemStack drop : callback.getReturnValue()) {
-            if ((drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))
-                    && !drop.has(QualityRegistry.QUALITY)) {
+            if ((drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))) {
                 if (quality == null) {
                     double pickaxeQuality = tool.getOrDefault(
                             QualityRegistry.QUALITY, MiningQuality.DEFAULT_TOOL_QUALITY
@@ -90,8 +107,7 @@ abstract class OreQualityMixin {
                 drop.set(QualityRegistry.QUALITY, quality);
             }
             if (supportsPurity
-                    && (drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))
-                    && !drop.has(QualityRegistry.PURITY)) {
+                    && (drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))) {
                 if (purity == null) {
                     purity = (5500 + player.getRandom().nextInt(4001)) / 100.0;
                 }

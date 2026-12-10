@@ -1,5 +1,6 @@
 package artisanslegacy.mixin;
 
+import artisanslegacy.core.materials.MaterialDefaults;
 import artisanslegacy.registry.QualityRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
@@ -45,7 +46,7 @@ abstract class NetheriteIngotQualityMixin {
 
             Double quality = ingredient.get(QualityRegistry.QUALITY);
             hasGradedIngredient |= quality != null;
-            total += quality == null ? 25.0 : quality;
+            total += quality == null ? MaterialDefaults.QUALITY : quality;
             Double purity = ingredient.get(QualityRegistry.PURITY);
             if (purity != null) {
                 totalPurity += purity;
