@@ -41,6 +41,7 @@ public final class ProspectingHandler {
         BlockState state = client.level.getBlockState(pos);
 
         if (GradedOres.minedItem(state) == null) {
+            reset();
             return;
         }
 

@@ -2,6 +2,7 @@ package artisanslegacy.client;
 
 import artisanslegacy.client.prospecting.ProspectingHandler;
 import artisanslegacy.client.prospecting.ProspectingHud;
+import artisanslegacy.core.materials.MaterialDefaults;
 import artisanslegacy.items.skill.mining.OreBundle;
 import artisanslegacy.items.skill.smithing.IngotBundle;
 import artisanslegacy.client.gui.screen.SkillTreeScreen;
@@ -42,14 +43,14 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
                     .withStyle(rarity.color()));
         });
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
-            Double quality = stack.get(QualityRegistry.QUALITY);
+            Double quality = MaterialDefaults.getQuality(stack);
             if (quality != null) {
                 lines.add(Component.translatable("tooltip.artisanslegacy.quality",
                         String.format(Locale.ROOT, "%.2f", quality)));
             }
         });
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
-            Double quality = stack.get(QualityRegistry.PURITY);
+            Double quality = MaterialDefaults.getPurity(stack);
             if (quality != null) {
                 lines.add(Component.translatable("tooltip.artisanslegacy.purity",
                         String.format(Locale.ROOT, "%.2f", quality)));
@@ -83,13 +84,13 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
                 lines.add(Component.translatable(rarity.translationKey()).withStyle(rarity.color()));
             }
 
-            Double quality = selected.get(QualityRegistry.QUALITY);
+            Double quality = MaterialDefaults.getQuality(selected);
             if (quality != null) {
                 lines.add(Component.translatable("tooltip.artisanslegacy.quality",
                         String.format(Locale.ROOT, "%.2f", quality)));
             }
 
-            Double purity = selected.get(QualityRegistry.PURITY);
+            Double purity = MaterialDefaults.getPurity(selected);
             if (purity != null) {
                 lines.add(Component.translatable("tooltip.artisanslegacy.purity",
                         String.format(Locale.ROOT, "%.2f", purity)));
