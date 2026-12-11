@@ -3,6 +3,7 @@ package artisanslegacy;
 import artisanslegacy.core.materials.MaterialDefaults;
 import artisanslegacy.core.materials.PlacedOreTracker;
 import artisanslegacy.core.materials.PlacedStorageTracker;
+import artisanslegacy.networking.PerkNetworking;
 import artisanslegacy.networking.ProspectingNetworking;
 import artisanslegacy.registry.CommandRegistry;
 import artisanslegacy.registry.ItemRegistry;
@@ -11,6 +12,7 @@ import artisanslegacy.registry.RarityRegistry;
 import artisanslegacy.skills.Skills;
 import artisanslegacy.skills.perks.Perks;
 import artisanslegacy.skills.progression.MiningSkill;
+import artisanslegacy.skills.progression.PerkProgression;
 import net.fabricmc.api.ModInitializer;
 
 public final class ArtisansLegacy implements ModInitializer {
@@ -29,7 +31,9 @@ public final class ArtisansLegacy implements ModInitializer {
         PlacedOreTracker.initialize();
         PlacedStorageTracker.initialize();
 
+        PerkProgression.initialize();
         ProspectingNetworking.initialize();
+        PerkNetworking.initialize();
 
         // TODO: Finish Skills trees
         Skills.initialize();

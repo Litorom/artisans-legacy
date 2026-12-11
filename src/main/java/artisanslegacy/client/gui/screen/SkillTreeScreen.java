@@ -2,7 +2,9 @@ package artisanslegacy.client.gui.screen;
 
 import artisanslegacy.client.gui.skill.ProfessionSkillTree;
 import artisanslegacy.client.gui.skill.SkillNode;
+import artisanslegacy.networking.payload.PerkPurchasePayload;
 import artisanslegacy.skills.Skills;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
@@ -51,11 +53,18 @@ public class SkillTreeScreen extends Screen {
     private static final int WINDOW_TEXTURE_WIDTH = 252;
     private static final int WINDOW_TEXTURE_HEIGHT = 140;
 
-    private final List<SkillNode> nodes =
+    private List<SkillNode> nodes =
             ProfessionSkillTree.getNodes(Skills.MINING);
 
     public SkillTreeScreen() {
         super(Component.literal("Artisan's Legacy"));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        nodes = ProfessionSkillTree.getNodes(Skills.MINING);
     }
 
     @Override
@@ -79,6 +88,35 @@ public class SkillTreeScreen extends Screen {
                 && mouseX < nodeX + 13
                 && mouseY >= nodeY - 13
                 && mouseY < nodeY + 13;
+    }
+
+    private SkillNode getNodeAt(double mouseX, double mouseY) {
+        int panelX = (width - CONTENT_WIDTH) / 2;
+        int panelY = (height - PANEL_HEIGHT) / 2;
+
+        if (mouseX < panelX
+                || mouseX >= panelX + PANEL_WIDTH
+                || mouseY < panelY
+                || mouseY >= panelY + PANEL_HEIGHT) {
+            return null;
+        }
+
+        for (SkillNode node : nodes) {
+            int nodeX = panelX + COLUMN_WIDTH / 2
+                    + node.column() * COLUMN_WIDTH - scrollX;
+
+            int nodeY = panelY + ROW_HEIGHT / 2
+                    + node.row() * ROW_HEIGHT - scrollY;
+
+            if (isHoveringNode(
+                    (int) mouseX, (int) mouseY,
+                    nodeX, nodeY
+            )) {
+                return node;
+            }
+        }
+
+        return null;
     }
 
     private SkillNode findNode(String id) {
@@ -533,5 +571,35 @@ public class SkillTreeScreen extends Screen {
         );
 
         return true;
+    }
+
+    @Override
+    public boolean mouseClicked(
+            double mouseX,
+            double mouseY,
+            int button
+    ) {
+        if (button == 0) {
+            SkillNode node = getNodeAt(mouseX, mouseY);
+
+            if (node != null
+                    && !node.unlocked()
+                    && !node.parentIds().isEmpty()) {
+
+                if (ClientPlayNetworking.canSend(
+                        PerkPurchasePayload.TYPE
+                )) {
+                    ClientPlayNetworking.send(
+                            new PerkPurchasePayload(
+                                    ResourceLocation.parse(node.id())
+                            )
+                    );
+                }
+
+                return true;
+            }
+        }
+
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 }

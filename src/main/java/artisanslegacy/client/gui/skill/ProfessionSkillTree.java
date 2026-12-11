@@ -2,6 +2,8 @@ package artisanslegacy.client.gui.skill;
 
 import artisanslegacy.registry.PerkRegistry;
 import artisanslegacy.skills.Skill;
+import artisanslegacy.skills.progression.PerkProgression;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.ResourceLocation;
 
@@ -12,6 +14,7 @@ public final class ProfessionSkillTree {
 
     public static List<SkillNode> getNodes(Skill skill) {
         List<SkillNode> nodes = new ArrayList<>();
+        var player = Minecraft.getInstance().player;
 
         nodes.add(new SkillNode(
                 skill.id().toString(),
@@ -21,6 +24,7 @@ public final class ProfessionSkillTree {
                 true,
                 I18n.get(skill.translationKey()),
                 I18n.get(skill.descriptionKey()),
+                0,
                 0
         ));
 
@@ -35,10 +39,12 @@ public final class ProfessionSkillTree {
                     perk.icon(),
                     perk.column(),
                     perk.row(),
-                    false,
+                    player != null
+                            && PerkProgression.hasPerk(player, perk.id()),
                     I18n.get(perk.translationKey()),
                     I18n.get(perk.descriptionKey()),
-                    perk.requiredLevel()
+                    perk.requiredLevel(),
+                    perk.xpCost()
             ));
         }
 

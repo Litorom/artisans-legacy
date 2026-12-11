@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "artisanslegacy:gui/sprites/exp_orb.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\uE000"
+      ]
+    }
+  ]
+}

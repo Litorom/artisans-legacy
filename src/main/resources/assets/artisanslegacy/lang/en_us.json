@@ -17,6 +17,7 @@
   "tooltip.artisanslegacy.bundle.scroll": "Scroll to inspect stacks",
   "tooltip.artisanslegacy.purity": "Purity: %s/100",
   "tooltip.artisanslegacy.quality": "Quality: %s/100",
+  "tooltip.artisanslegacy.xp_cost": " %s Exp Levels",
 
   "skill.artisanslegacy.mining": "Mining",
   "skill.artisanslegacy.mining.description": "Extract resources, discover valuable deposits, and improve your mining techniques.",
@@ -28,6 +29,7 @@
   "perk.artisanslegacy.excavation_i.description": "Increased mining speed and reduced durability usage.",
   "perk.artisanslegacy.exceptional_extraction": "Exceptional Extraction",
   "perk.artisanslegacy.exceptional_extraction.description": "Unlocks the ability to extract Epic rarity materials.",
+
   "key.categories.artisanslegacy": "Artisan's Legacy",
   "key.artisanslegacy.skill_tree": "Open Skill Tree"
 }

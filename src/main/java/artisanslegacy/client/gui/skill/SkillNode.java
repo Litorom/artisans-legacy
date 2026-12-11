@@ -1,9 +1,11 @@
 package artisanslegacy.client.gui.skill;
 
+import artisanslegacy.client.gui.GuiIcons;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.Item;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public record SkillNode(
@@ -15,23 +17,35 @@ public record SkillNode(
         boolean unlocked,
         String name,
         String description,
-        int requiredLevel
+        int requiredLevel,
+        int xpCost
 ) {
     public List<Component> tooltip() {
-        return List.of(
-                Component.literal(name)
-                        .withStyle(ChatFormatting.GOLD),
+        List<Component> lines = new ArrayList<>();
 
-                Component.literal(description)
-                        .withStyle(ChatFormatting.GRAY),
+        lines.add(Component.literal(name)
+                .withStyle(ChatFormatting.GOLD));
 
-                Component.literal("Required Level: " + requiredLevel)
-                        .withStyle(ChatFormatting.YELLOW),
+        lines.add(Component.literal(description)
+                .withStyle(ChatFormatting.GRAY));
 
-                Component.literal(unlocked ? "Unlocked" : "Locked")
-                        .withStyle(unlocked
-                                ? ChatFormatting.GREEN
-                                : ChatFormatting.RED)
-        );
+        lines.add(Component.literal("Required Level: " + requiredLevel)
+                .withStyle(ChatFormatting.YELLOW));
+
+        if (!parentIds.isEmpty() && !unlocked) {
+            lines.add(Component.empty()
+                    .append(GuiIcons.experienceOrb())
+                    .append(Component.translatable(
+                            "tooltip.artisanslegacy.xp_cost", xpCost
+                    ).withStyle(style -> style
+                            .withColor(0xB2E65C))));
+        }
+
+        lines.add(Component.literal(unlocked ? "Unlocked" : "Locked")
+                .withStyle(unlocked
+                        ? ChatFormatting.GREEN
+                        : ChatFormatting.RED));
+
+        return lines;
     }
 }
