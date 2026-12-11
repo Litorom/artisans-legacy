@@ -9,6 +9,7 @@ import artisanslegacy.registry.ItemRegistry;
 import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import artisanslegacy.skills.Skills;
+import artisanslegacy.skills.perks.Perks;
 import artisanslegacy.skills.progression.MiningSkill;
 import net.fabricmc.api.ModInitializer;
 
@@ -31,8 +32,8 @@ public final class ArtisansLegacy implements ModInitializer {
         ProspectingNetworking.initialize();
 
         // TODO: Finish Skills trees
-        // TODO: Make SkillRegistry and move this to said class
         Skills.initialize();
+        Perks.initialize();
         MiningSkill.initialize();
     }
 }

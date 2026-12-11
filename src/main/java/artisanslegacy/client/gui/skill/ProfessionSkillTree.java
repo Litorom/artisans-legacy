@@ -3,6 +3,7 @@ package artisanslegacy.client.gui.skill;
 import artisanslegacy.registry.PerkRegistry;
 import artisanslegacy.skills.Skill;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +15,7 @@ public final class ProfessionSkillTree {
 
         nodes.add(new SkillNode(
                 skill.id().toString(),
-                null,
+                List.of(),
                 skill.icon(),
                 1, 0,
                 true,
@@ -27,8 +28,10 @@ public final class ProfessionSkillTree {
             nodes.add(new SkillNode(
                     perk.id().toString(),
                     perk.prerequisites().isEmpty()
-                            ? skill.id().toString()
-                            : perk.prerequisites().getFirst().toString(),
+                            ? List.of(skill.id().toString())
+                            : perk.prerequisites().stream()
+                            .map(ResourceLocation::toString)
+                            .toList(),
                     perk.icon(),
                     perk.column(),
                     perk.row(),

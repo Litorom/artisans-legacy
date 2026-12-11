@@ -8,7 +8,7 @@ import java.util.List;
 
 public record SkillNode(
         String id,
-        String parentId,
+        List<String> parentIds,
         Item icon,
         int column,
         int row,

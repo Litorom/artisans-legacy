@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class PerkRegistry {
+public final class PerkRegistry {
     private static final Map<ResourceLocation, Perk> PERKS =
             new HashMap<>();
 
@@ -39,6 +39,6 @@ public class PerkRegistry {
     public static void initialize() {
     }
 
-    private void PerksRegistry() {
+    private PerkRegistry() {
     }
 }

@@ -66,7 +66,7 @@ public final class Perks {
                     5,
                     Items.AMETHYST_SHARD,
                     1,
-                    2
+                    3
             ));
 
     public static void initialize() {}

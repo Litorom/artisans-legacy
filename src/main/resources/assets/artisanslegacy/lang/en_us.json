@@ -19,5 +19,13 @@
   "tooltip.artisanslegacy.quality": "Quality: %s/100",
 
   "skill.artisanslegacy.mining": "Mining",
-  "skill.artisanslegacy.mining.description": "Extract resources, discover valuable deposits, and improve your mining techniques."
+  "skill.artisanslegacy.mining.description": "Extract resources, discover valuable deposits, and improve your mining techniques.",
+  "perk.artisanslegacy.ore_extraction_i": "Ore Extraction I",
+  "perk.artisanslegacy.ore_extraction_i.description": "Increased ore yield, purity, and rarity.",
+  "perk.artisanslegacy.prospecting_i": "Prospecting I",
+  "perk.artisanslegacy.prospecting_i.description": "Increased understanding for prospecting ores.",
+  "perk.artisanslegacy.excavation_i": "Excavation I",
+  "perk.artisanslegacy.excavation_i.description": "Increased mining speed and reduced durability usage.",
+  "perk.artisanslegacy.exceptional_extraction": "Exceptional Extraction",
+  "perk.artisanslegacy.exceptional_extraction.description": "Unlocks the ability to extract Epic rarity materials."
 }

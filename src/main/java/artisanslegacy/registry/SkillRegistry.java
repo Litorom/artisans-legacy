@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public class SkillRegistry {
+public final class SkillRegistry {
     private static final Map<ResourceLocation, Skill> SKILLS =
             new HashMap<>();
 
