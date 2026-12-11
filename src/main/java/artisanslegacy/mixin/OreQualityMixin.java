@@ -1,11 +1,15 @@
 package artisanslegacy.mixin;
 
 import artisanslegacy.core.materials.GradedOres;
+import artisanslegacy.core.materials.MaterialCompression;
 import artisanslegacy.core.materials.PlacedOreTracker;
+import artisanslegacy.core.materials.PlacedStorageTracker;
 import artisanslegacy.core.quality.MiningQuality;
+import artisanslegacy.core.rarity.MiningRarity;
 import artisanslegacy.registry.QualityRegistry;
 import java.util.List;
 
+import artisanslegacy.registry.RarityRegistry;
 import artisanslegacy.skills.progression.MiningSkill;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -41,6 +45,22 @@ abstract class OreQualityMixin {
             return;
         }
 
+        if (MaterialCompression.isStorageBlock(state.getBlock().asItem())) {
+            PlacedStorageTracker.Grade storage =
+                    PlacedStorageTracker.get(level, pos);
+
+            if (storage != null) {
+                for (ItemStack drop : callback.getReturnValue()) {
+                    if (drop.is(state.getBlock().asItem())) {
+                        drop.set(QualityRegistry.QUALITY, storage.quality());
+                        drop.set(QualityRegistry.PURITY, storage.purity());
+                    }
+                }
+            }
+
+            return;
+        }
+
         Item minedItem = GradedOres.minedItem(state);
         if (minedItem == null) {
             return;
@@ -73,11 +93,12 @@ abstract class OreQualityMixin {
                 || minedItem == Items.REDSTONE
                 || minedItem == Items.COAL
                 || minedItem == Items.QUARTZ
+                || minedItem == Items.LAPIS_LAZULI
                 || minedItem == Items.EMERALD;
         Double purity = null;
+        Double rarityScore = null;
         for (ItemStack drop : callback.getReturnValue()) {
-            if ((drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))
-                    && !drop.has(QualityRegistry.QUALITY)) {
+            if ((drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))) {
                 if (quality == null) {
                     double pickaxeQuality = tool.getOrDefault(
                             QualityRegistry.QUALITY, MiningQuality.DEFAULT_TOOL_QUALITY
@@ -87,10 +108,14 @@ abstract class OreQualityMixin {
                     );
                 }
                 drop.set(QualityRegistry.QUALITY, quality);
+                if (rarityScore == null) {
+                    rarityScore = MiningRarity.roll(player.getRandom());
+                }
+
+                drop.set(RarityRegistry.RARITY_SCORE, rarityScore);
             }
             if (supportsPurity
-                    && (drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))
-                    && !drop.has(QualityRegistry.PURITY)) {
+                    && (drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))) {
                 if (purity == null) {
                     purity = (5500 + player.getRandom().nextInt(4001)) / 100.0;
                 }

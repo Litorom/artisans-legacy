@@ -1,15 +1,18 @@
 package artisanslegacy.client.gui.screen;
 
-import artisanslegacy.client.gui.skill.MiningSkillTree;
+import artisanslegacy.client.gui.skill.ProfessionSkillTree;
 import artisanslegacy.client.gui.skill.SkillNode;
+import artisanslegacy.skills.Skills;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SkillTreeScreen extends Screen {
@@ -48,7 +51,8 @@ public class SkillTreeScreen extends Screen {
     private static final int WINDOW_TEXTURE_WIDTH = 252;
     private static final int WINDOW_TEXTURE_HEIGHT = 140;
 
-    private final List<SkillNode> nodes = MiningSkillTree.NODES;
+    private final List<SkillNode> nodes =
+            ProfessionSkillTree.getNodes(Skills.MINING);
 
     public SkillTreeScreen() {
         super(Component.literal("Artisan's Legacy"));
@@ -387,50 +391,47 @@ public class SkillTreeScreen extends Screen {
         renderTreeBackground(graphics, panelX, panelY);
 
         for (SkillNode node : nodes) {
+            for (String parentId : node.parentIds()) {
+                SkillNode parent = findNode(parentId);
 
-            if (node.parentId() == null) {
-                continue;
+                if (parent == null) {
+                    continue;
+                }
+
+
+                // Calculate child coordinates
+                int nodeX = panelX + columnWidth / 2
+                        + node.column() * columnWidth - scrollX;
+
+                int nodeY = panelY + rowHeight / 2
+                        + node.row() * rowHeight - scrollY;
+
+                // Calculate parent coordinates
+                int parentX = panelX + columnWidth / 2
+                        + parent.column() * columnWidth - scrollX;
+
+                int parentY = panelY + rowHeight / 2
+                        + parent.row() * rowHeight - scrollY;
+
+                // Calculate connection midpoint
+                int branchY = (parentY + nodeY) / 2;
+                int lineColor = 0xFFFFFFFF;
+                int outlineColor = 0xFF000000;
+
+                // Draw connections
+                graphics.vLine(parentX - 1, parentY, branchY, outlineColor);
+                graphics.vLine(parentX + 1, parentY, branchY, outlineColor);
+
+                graphics.hLine(parentX, nodeX, branchY - 1, outlineColor);
+                graphics.hLine(parentX, nodeX, branchY + 1, outlineColor);
+
+                graphics.vLine(nodeX - 1, branchY, nodeY, outlineColor);
+                graphics.vLine(nodeX + 1, branchY, nodeY, outlineColor);
+                graphics.vLine(parentX, parentY, branchY, lineColor);
+                graphics.hLine(parentX, nodeX, branchY, lineColor);
+                graphics.vLine(nodeX, branchY, nodeY, lineColor);
+
             }
-
-            SkillNode parent = findNode(node.parentId());
-
-            if (parent == null) {
-                continue;
-            }
-
-            // Calculate child coordinates
-            int nodeX = panelX + columnWidth / 2
-                    + node.column() * columnWidth - scrollX;
-
-            int nodeY = panelY + rowHeight / 2
-                    + node.row() * rowHeight - scrollY;
-
-            // Calculate parent coordinates
-            int parentX = panelX + columnWidth / 2
-                    + parent.column() * columnWidth - scrollX;
-
-            int parentY = panelY + rowHeight / 2
-                    + parent.row() * rowHeight - scrollY;
-
-            // Calculate connection midpoint
-            int branchY = (parentY + nodeY) / 2;
-            int lineColor = 0xFFFFFFFF;
-            int outlineColor = 0xFF000000;
-
-            // Draw connections
-            graphics.vLine(parentX - 1, parentY, branchY, outlineColor);
-            graphics.vLine(parentX + 1, parentY, branchY, outlineColor);
-
-            graphics.hLine(parentX, nodeX, branchY - 1, outlineColor);
-            graphics.hLine(parentX, nodeX, branchY + 1, outlineColor);
-
-            graphics.vLine(nodeX - 1, branchY, nodeY, outlineColor);
-            graphics.vLine(nodeX + 1, branchY, nodeY, outlineColor);
-            graphics.vLine(parentX, parentY, branchY, lineColor);
-            graphics.hLine(parentX, nodeX, branchY, lineColor);
-            graphics.vLine(nodeX, branchY, nodeY, lineColor);
-
-
         }
 
         boolean insidePanel =
@@ -482,9 +483,16 @@ public class SkillTreeScreen extends Screen {
         renderSidePanel(graphics, panelX, panelY);
 
         if (hoveredNode != null) {
-            graphics.renderComponentTooltip(
+            List<FormattedCharSequence> wrappedTooltip =
+                    new ArrayList<>();
+
+            for (Component line : hoveredNode.tooltip()) {
+                wrappedTooltip.addAll(font.split(line, 160));
+            }
+
+            graphics.renderTooltip(
                     font,
-                    hoveredNode.tooltip(),
+                    wrappedTooltip,
                     mouseX,
                     mouseY
             );

@@ -1,4 +1,4 @@
-package artisanslegacy.bundles.skill.forestry;
+package artisanslegacy.items.skill.forestry;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.SlotAccess;

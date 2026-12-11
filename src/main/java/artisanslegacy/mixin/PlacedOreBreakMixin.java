@@ -1,6 +1,7 @@
 package artisanslegacy.mixin;
 
 import artisanslegacy.core.materials.PlacedOreTracker;
+import artisanslegacy.core.materials.PlacedStorageTracker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayerGameMode;
@@ -19,6 +20,7 @@ abstract class PlacedOreBreakMixin {
         // Keep the record available through the XP event and drop generation.
         if (callback.getReturnValueZ() && level.getBlockState(pos).isAir()) {
             PlacedOreTracker.clear(level, pos);
+            PlacedStorageTracker.clear(level, pos);
         }
     }
 }

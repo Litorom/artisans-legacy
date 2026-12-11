@@ -1,6 +1,7 @@
 package artisanslegacy.mixin;
 
 import artisanslegacy.core.attributes.PurityDurability;
+import artisanslegacy.core.materials.MaterialDefaults;
 import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import java.util.Map;
@@ -50,8 +51,10 @@ abstract class ToolSmithingMixin {
         Double ingotQuality = input.addition().get(QualityRegistry.QUALITY);
 
         if (baseQuality != null || ingotQuality != null) {
-            double equipment = baseQuality == null ? 25.0 : baseQuality;
-            double ingot = ingotQuality == null ? 25.0 : ingotQuality;
+            double equipment = baseQuality == null
+                    ? MaterialDefaults.QUALITY : baseQuality;
+            double ingot = ingotQuality == null
+                    ? MaterialDefaults.QUALITY : ingotQuality;
             double combined = Math.round((equipment * 0.75 + ingot * 0.25) * 100.0) / 100.0;
             result.set(QualityRegistry.QUALITY, combined);
         }
@@ -59,8 +62,10 @@ abstract class ToolSmithingMixin {
         Double basePurity = base.get(QualityRegistry.PURITY);
         Double ingotPurity = input.addition().get(QualityRegistry.PURITY);
         if (basePurity != null || ingotPurity != null) {
-            double equipment = basePurity == null ? 50.0 : basePurity;
-            double ingot = ingotPurity == null ? 50.0 : ingotPurity;
+            double equipment = basePurity == null
+                    ? MaterialDefaults.PURITY : basePurity;
+            double ingot = ingotPurity == null
+                    ? MaterialDefaults.PURITY : ingotPurity;
             double combined = Math.round((equipment * 0.75 + ingot * 0.25) * 100.0) / 100.0;
             result.set(QualityRegistry.PURITY, combined);
             int vanillaDurability = result.getItem().components().getOrDefault(DataComponents.MAX_DAMAGE, 0);

@@ -3,15 +3,16 @@
   "package": "artisanslegacy.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ResultSlotMixin",
-    "CraftingQuickMoveMixin",
-    "ToolSmithingMixin",
-    "SmeltingQualityMixin",
-    "OreQualityMixin",
     "CraftingQualityMixin",
+    "CraftingQuickMoveMixin",
+    "NetheriteIngotQualityMixin",
     "OrePlacementMixin",
+    "OreQualityMixin",
     "PlacedOreBreakMixin",
-    "NetheriteIngotQualityMixin"
+    "ResultSlotMixin",
+    "ShapelessCraftingQualityMixin",
+    "SmeltingQualityMixin",
+    "ToolSmithingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

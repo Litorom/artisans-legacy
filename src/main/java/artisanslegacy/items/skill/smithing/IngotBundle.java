@@ -1,4 +1,4 @@
-package artisanslegacy.bundles.skill.smithing;
+package artisanslegacy.items.skill.smithing;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.SlotAccess;

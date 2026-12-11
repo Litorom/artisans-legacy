@@ -46,6 +46,9 @@ public final class GradedOres {
         if (state.is(Blocks.NETHER_QUARTZ_ORE)) {
             return Items.QUARTZ;
         }
+        if (state.is(BlockTags.LAPIS_ORES)) {
+            return Items.LAPIS_LAZULI;
+        }
         return state.is(Blocks.ANCIENT_DEBRIS) ? Items.ANCIENT_DEBRIS : null;
     }
 
