@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.BundleContents;
 
-public final class ItemRegristry {
+public final class ItemRegistry {
 
     private static final ResourceKey<Item> ORE_BUNDLE_KEY = ResourceKey.create(
             Registries.ITEM,

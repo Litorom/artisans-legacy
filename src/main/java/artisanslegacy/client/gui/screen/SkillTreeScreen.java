@@ -1,7 +1,8 @@
 package artisanslegacy.client.gui.screen;
 
-import artisanslegacy.client.gui.skill.MiningSkillTree;
+import artisanslegacy.client.gui.skill.ProfessionSkillTree;
 import artisanslegacy.client.gui.skill.SkillNode;
+import artisanslegacy.skills.Skills;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
@@ -48,7 +49,8 @@ public class SkillTreeScreen extends Screen {
     private static final int WINDOW_TEXTURE_WIDTH = 252;
     private static final int WINDOW_TEXTURE_HEIGHT = 140;
 
-    private final List<SkillNode> nodes = MiningSkillTree.NODES;
+    private final List<SkillNode> nodes =
+            ProfessionSkillTree.getNodes(Skills.MINING);
 
     public SkillTreeScreen() {
         super(Component.literal("Artisan's Legacy"));

@@ -9,8 +9,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
-public final class CommandRegristry {
-    private CommandRegristry() {
+public final class CommandRegistry {
+    private CommandRegistry() {
     }
 
     public static void initialize() {
@@ -33,9 +33,9 @@ public final class CommandRegristry {
                                     })));
 
             dispatcher.register(Commands.literal("skill")
-                    .executes(CommandRegristry::showMiningSkill)
+                    .executes(CommandRegistry::showMiningSkill)
                     .then(Commands.literal("mining")
-                            .then(Commands.literal("get").executes(CommandRegristry::showMiningSkill))
+                            .then(Commands.literal("get").executes(CommandRegistry::showMiningSkill))
                             .then(setMining)));
         });
     }

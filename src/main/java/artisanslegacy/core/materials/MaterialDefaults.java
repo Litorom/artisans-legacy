@@ -1,6 +1,7 @@
 package artisanslegacy.core.materials;
 
 import artisanslegacy.registry.QualityRegistry;
+import artisanslegacy.registry.RarityRegistry;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -50,11 +51,19 @@ public final class MaterialDefaults {
         return isMaterial(stack) ? stack.getOrDefault(QualityRegistry.PURITY, PURITY) : stack.get(QualityRegistry.PURITY);
     }
 
+    public static Double getRarityScore(ItemStack stack) {
+        return isMaterial(stack)
+                ? stack.getOrDefault(
+                RarityRegistry.RARITY_SCORE, RARITY_SCORE)
+                : stack.get(RarityRegistry.RARITY_SCORE);
+    }
+
     public static void initialize() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
             context.modify(MaterialDefaults::isMaterial, (builder, item) -> {
                 builder.set(QualityRegistry.QUALITY, QUALITY);
                 builder.set(QualityRegistry.PURITY, PURITY);
+                builder.set(RarityRegistry.RARITY_SCORE, RARITY_SCORE);
             });
         });
     }

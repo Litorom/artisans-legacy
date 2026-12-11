@@ -4,10 +4,11 @@ import artisanslegacy.core.materials.MaterialDefaults;
 import artisanslegacy.core.materials.PlacedOreTracker;
 import artisanslegacy.core.materials.PlacedStorageTracker;
 import artisanslegacy.networking.ProspectingNetworking;
-import artisanslegacy.registry.CommandRegristry;
-import artisanslegacy.registry.ItemRegristry;
+import artisanslegacy.registry.CommandRegistry;
+import artisanslegacy.registry.ItemRegistry;
 import artisanslegacy.registry.QualityRegistry;
 import artisanslegacy.registry.RarityRegistry;
+import artisanslegacy.skills.Skills;
 import artisanslegacy.skills.progression.MiningSkill;
 import net.fabricmc.api.ModInitializer;
 
@@ -17,10 +18,10 @@ public final class ArtisansLegacy implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ItemRegristry.initialize();
+        ItemRegistry.initialize();
         RarityRegistry.initialize();
         QualityRegistry.initialize();
-        CommandRegristry.initialize();
+        CommandRegistry.initialize();
 
         MaterialDefaults.initialize();
 
@@ -31,6 +32,7 @@ public final class ArtisansLegacy implements ModInitializer {
 
         // TODO: Finish Skills trees
         // TODO: Make SkillRegistry and move this to said class
+        Skills.initialize();
         MiningSkill.initialize();
     }
 }

@@ -3,7 +3,7 @@ package artisanslegacy.client.prospecting;
 import artisanslegacy.core.materials.GradedOres;
 import artisanslegacy.networking.payload.ProspectingRequestPayload;
 import artisanslegacy.networking.payload.ProspectingResultPayload;
-import artisanslegacy.registry.ItemRegristry;
+import artisanslegacy.registry.ItemRegistry;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -23,7 +23,7 @@ public final class ProspectingHandler {
         }
 
         if (!client.player.getMainHandItem()
-                .is(ItemRegristry.PROSPECTING_LENS)) {
+                .is(ItemRegistry.PROSPECTING_LENS)) {
             reset();
             return;
         }

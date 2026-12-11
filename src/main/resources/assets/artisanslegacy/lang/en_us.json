@@ -16,5 +16,8 @@
   "tooltip.artisanslegacy.forestry_bundle.materials": "Can hold any wooden logs",
   "tooltip.artisanslegacy.bundle.scroll": "Scroll to inspect stacks",
   "tooltip.artisanslegacy.purity": "Purity: %s/100",
-  "tooltip.artisanslegacy.quality": "Quality: %s/100"
+  "tooltip.artisanslegacy.quality": "Quality: %s/100",
+
+  "skill.artisanslegacy.mining": "Mining",
+  "skill.artisanslegacy.mining.description": "Extract resources, discover valuable deposits, and improve your mining techniques."
 }

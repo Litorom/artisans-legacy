@@ -5,9 +5,11 @@ import artisanslegacy.core.materials.MaterialCompression;
 import artisanslegacy.core.materials.PlacedOreTracker;
 import artisanslegacy.core.materials.PlacedStorageTracker;
 import artisanslegacy.core.quality.MiningQuality;
+import artisanslegacy.core.rarity.MiningRarity;
 import artisanslegacy.registry.QualityRegistry;
 import java.util.List;
 
+import artisanslegacy.registry.RarityRegistry;
 import artisanslegacy.skills.progression.MiningSkill;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -94,6 +96,7 @@ abstract class OreQualityMixin {
                 || minedItem == Items.LAPIS_LAZULI
                 || minedItem == Items.EMERALD;
         Double purity = null;
+        Double rarityScore = null;
         for (ItemStack drop : callback.getReturnValue()) {
             if ((drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))) {
                 if (quality == null) {
@@ -105,6 +108,11 @@ abstract class OreQualityMixin {
                     );
                 }
                 drop.set(QualityRegistry.QUALITY, quality);
+                if (rarityScore == null) {
+                    rarityScore = MiningRarity.roll(player.getRandom());
+                }
+
+                drop.set(RarityRegistry.RARITY_SCORE, rarityScore);
             }
             if (supportsPurity
                     && (drop.is(minedItem) || (gradeOreBlock && drop.is(oreBlock)))) {

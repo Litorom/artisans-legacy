@@ -4,7 +4,7 @@ import artisanslegacy.core.materials.GradedOres;
 import artisanslegacy.core.quality.MiningRichness;
 import artisanslegacy.networking.payload.ProspectingRequestPayload;
 import artisanslegacy.networking.payload.ProspectingResultPayload;
-import artisanslegacy.registry.ItemRegristry;
+import artisanslegacy.registry.ItemRegistry;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
@@ -35,7 +35,7 @@ public final class ProspectingNetworking {
                     BlockPos pos = payload.pos();
 
                     if (!player.getMainHandItem()
-                            .is(ItemRegristry.PROSPECTING_LENS)) {
+                            .is(ItemRegistry.PROSPECTING_LENS)) {
                         return;
                     }
 

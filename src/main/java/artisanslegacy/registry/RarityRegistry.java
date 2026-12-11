@@ -17,6 +17,15 @@ public class RarityRegistry {
                     .networkSynchronized(ByteBufCodecs.STRING_UTF8)
                     .build()
     );
+    public static final DataComponentType<Double> RARITY_SCORE = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            ResourceLocation.fromNamespaceAndPath(
+                    ArtisansLegacy.modID, "rarity_score"),
+            DataComponentType.<Double>builder()
+                    .persistent(Codec.doubleRange(0.0, 100.0))
+                    .networkSynchronized(ByteBufCodecs.DOUBLE)
+                    .build()
+    );
 
     private RarityRegistry() {
     }

@@ -1,5 +1,5 @@
 package artisanslegacy.skills.progression;
 
-public class SmithingSkill {
+public final class SmithingSkill {
     // TODO
 }

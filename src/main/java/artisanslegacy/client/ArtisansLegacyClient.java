@@ -3,13 +3,13 @@ package artisanslegacy.client;
 import artisanslegacy.client.prospecting.ProspectingHandler;
 import artisanslegacy.client.prospecting.ProspectingHud;
 import artisanslegacy.core.materials.MaterialDefaults;
+import artisanslegacy.core.rarity.MaterialRarity;
 import artisanslegacy.items.skill.mining.OreBundle;
 import artisanslegacy.items.skill.smithing.IngotBundle;
 import artisanslegacy.client.gui.screen.SkillTreeScreen;
 import artisanslegacy.core.rarity.Rarities;
 import artisanslegacy.core.rarity.Rarity;
-import artisanslegacy.registry.ItemRegristry;
-import artisanslegacy.registry.QualityRegistry;
+import artisanslegacy.registry.ItemRegistry;
 import artisanslegacy.registry.RarityRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -34,6 +34,11 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
                 data == IngotBundle.EmptyTooltip.INSTANCE ? new EmptyIngotBundleTooltip() : null
         );
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            if (MaterialDefaults.isMaterial(stack) && !lines.isEmpty()) {
+                lines.set(0, MaterialRarity.getName(stack, lines.getFirst()));
+            }
+        });
+        ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             Rarity rarity = Rarities.byId(stack.get(RarityRegistry.RARITY));
             if (rarity == null || lines.isEmpty()) {
                 return;
@@ -57,9 +62,9 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
             }
         });
         ItemTooltipCallback.EVENT.register((bundle, context, flag, lines) -> {
-            if (!bundle.is(ItemRegristry.ORE_BUNDLE)
-                    && !bundle.is(ItemRegristry.FORESTRY_BUNDLE)
-                    && !bundle.is(ItemRegristry.INGOT_BUNDLE)) {
+            if (!bundle.is(ItemRegistry.ORE_BUNDLE)
+                    && !bundle.is(ItemRegistry.FORESTRY_BUNDLE)
+                    && !bundle.is(ItemRegistry.INGOT_BUNDLE)) {
                 return;
             }
 
@@ -77,7 +82,8 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
                         .withStyle(ChatFormatting.GRAY));
             }
 
-            lines.add(selected.getHoverName().copy().append(" ×" + selected.getCount()));
+            lines.add(MaterialRarity.getName(selected, selected.getHoverName())
+        .copy().append(" ×" + selected.getCount()));
 
             var rarity = Rarities.byId(selected.get(RarityRegistry.RARITY));
             if (rarity != null) {
