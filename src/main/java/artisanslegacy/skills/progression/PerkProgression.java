@@ -118,6 +118,68 @@ public class PerkProgression {
         return true;
     }
 
+    public static boolean grant(
+            ServerPlayer player, ResourceLocation perkId
+    ) {
+        if (PerkRegistry.get(perkId) == null
+                || hasPerk(player, perkId)) {
+            return false;
+        }
+
+        Set<ResourceLocation> owned =
+                new HashSet<>(getOwnedPerks(player));
+
+        owned.add(perkId);
+
+        player.setAttached(
+                OWNED_PERKS, Set.copyOf(owned)
+        );
+
+        return true;
+    }
+
+    public static int grantAll(ServerPlayer player) {
+        Set<ResourceLocation> owned =
+                new HashSet<>(getOwnedPerks(player));
+
+        int previousCount = owned.size();
+
+        for (Perk perk : PerkRegistry.getAll()) {
+            owned.add(perk.id());
+        }
+
+        player.setAttached(
+                OWNED_PERKS, Set.copyOf(owned)
+        );
+
+        return owned.size() - previousCount;
+    }
+
+    public static boolean revoke(
+            ServerPlayer player, ResourceLocation perkId
+    ) {
+        Set<ResourceLocation> owned =
+                new HashSet<>(getOwnedPerks(player));
+
+        if (!owned.remove(perkId)) {
+            return false;
+        }
+
+        player.setAttached(
+                OWNED_PERKS, Set.copyOf(owned)
+        );
+
+        return true;
+    }
+
+    public static int revokeAll(ServerPlayer player) {
+        int count = getOwnedPerks(player).size();
+
+        player.setAttached(OWNED_PERKS, Set.of());
+
+        return count;
+    }
+
     public static void initialize() {
     }
 

@@ -1,5 +1,6 @@
 package artisanslegacy.registry;
 
+import artisanslegacy.commands.PerkCommand;
 import artisanslegacy.skills.progression.MiningSkill;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -37,6 +38,7 @@ public final class CommandRegistry {
                     .then(Commands.literal("mining")
                             .then(Commands.literal("get").executes(CommandRegistry::showMiningSkill))
                             .then(setMining)));
+            PerkCommand.register(dispatcher);
         });
     }
 
