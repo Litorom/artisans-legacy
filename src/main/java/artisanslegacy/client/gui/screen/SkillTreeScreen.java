@@ -2,6 +2,7 @@ package artisanslegacy.client.gui.screen;
 
 import artisanslegacy.client.gui.skill.ProfessionSkillTree;
 import artisanslegacy.client.gui.skill.SkillNode;
+import artisanslegacy.client.keybind.Keybinds;
 import artisanslegacy.networking.payload.PerkPurchasePayload;
 import artisanslegacy.skills.Skills;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -546,6 +547,20 @@ public class SkillTreeScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public boolean keyPressed(
+            int keyCode, int scanCode, int modifiers
+    ) {
+        if (Keybinds.SKILL_TREE.matches(keyCode, scanCode)) {
+            onClose();
+            return true;
+        }
+
+        return super.keyPressed(
+                keyCode, scanCode, modifiers
+        );
     }
 
     @Override

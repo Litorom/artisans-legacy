@@ -13,6 +13,7 @@ import artisanslegacy.skills.Skills;
 import artisanslegacy.skills.perks.Perks;
 import artisanslegacy.skills.progression.MiningSkill;
 import artisanslegacy.skills.progression.PerkProgression;
+import artisanslegacy.skills.progression.SkillProgression;
 import net.fabricmc.api.ModInitializer;
 
 public final class ArtisansLegacy implements ModInitializer {
@@ -34,6 +35,7 @@ public final class ArtisansLegacy implements ModInitializer {
         PerkProgression.initialize();
         ProspectingNetworking.initialize();
         PerkNetworking.initialize();
+        SkillProgression.initialize();
 
         // TODO: Finish Skills trees
         Skills.initialize();

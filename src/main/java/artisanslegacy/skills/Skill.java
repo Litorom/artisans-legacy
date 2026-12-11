@@ -16,4 +16,24 @@ public record Skill(
     public String descriptionKey() {
         return translationKey() + ".description";
     }
+
+    public int maxXp() {
+        return maxLevel * xpPerLevel;
+    }
+
+    public Skill {
+        if (maxLevel <= 0) {
+            throw new IllegalArgumentException(
+                    "Maximum skill level must be positive"
+            );
+        }
+
+        if (xpPerLevel <= 0) {
+            throw new IllegalArgumentException(
+                    "XP per level must be positive"
+            );
+        }
+
+        Math.multiplyExact(maxLevel, xpPerLevel);
+    }
 }

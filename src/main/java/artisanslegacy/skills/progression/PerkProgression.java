@@ -2,9 +2,9 @@ package artisanslegacy.skills.progression;
 
 import artisanslegacy.ArtisansLegacy;
 import artisanslegacy.registry.PerkRegistry;
-import artisanslegacy.skills.Skills;
+import artisanslegacy.registry.SkillRegistry;
+import artisanslegacy.skills.Skill;
 import artisanslegacy.skills.perks.Perk;
-import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -52,11 +52,13 @@ public class PerkProgression {
     private static int getSkillLevel(
             Player player, ResourceLocation skillId
     ) {
-        if (skillId.equals(Skills.MINING.id())) {
-            return MiningSkill.level(player);
+        Skill skill = SkillRegistry.get(skillId);
+
+        if (skill == null) {
+            return -1;
         }
 
-        return -1;
+        return SkillProgression.level(player, skill);
     }
 
     public static boolean canPurchase(
