@@ -10,7 +10,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -285,8 +284,6 @@ public final class SkillCommand {
         var root = Commands.literal("skill")
                 .executes(SkillCommand::listSelf);
 
-        dispatcher.register(root);
-
         root.then(
                 Commands.literal("list")
                         .then(
@@ -369,14 +366,5 @@ public final class SkillCommand {
         );
 
         dispatcher.register(root);
-    }
-
-    public static void initialize() {
-        CommandRegistrationCallback.EVENT.register(
-                (dispatcher, registryAccess, environment) -> {
-                    SkillCommand.register(dispatcher);
-                    PerkCommand.register(dispatcher);
-                }
-        );
     }
 }

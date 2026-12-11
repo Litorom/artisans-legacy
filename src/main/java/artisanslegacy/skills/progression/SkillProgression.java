@@ -61,10 +61,14 @@ public class SkillProgression {
                         player.getAttachedOrElse(SKILL_XP, Map.of())
                 );
 
-        stored.put(
-                skill.id(),
-                Math.clamp(amount, 0, skill.maxXp())
-        );
+        int boundedXp = Math.clamp(amount, 0, skill.maxXp());
+
+        if (hasStoredXp(player, skill)
+                && xp(player, skill) == boundedXp) {
+            return;
+        }
+
+        stored.put(skill.id(), boundedXp);
 
         player.setAttached(SKILL_XP, Map.copyOf(stored));
     }

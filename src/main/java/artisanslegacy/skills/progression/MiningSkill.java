@@ -17,10 +17,11 @@ import net.minecraft.world.entity.player.Player;
 public final class MiningSkill {
     public static final int MAX_LEVEL = Skills.MINING.maxLevel();
     public static final int MAX_XP = Skills.MINING.maxXp();
+    private static final int LEGACY_MAX_XP = 500;
 
     private static final AttachmentType<Integer> XP = AttachmentRegistry.create(
             ResourceLocation.fromNamespaceAndPath(ArtisansLegacy.modID, "mining_xp"),
-            builder -> builder.persistent(Codec.intRange(0, MAX_XP)).copyOnDeath()
+            builder -> builder.persistent(Codec.intRange(0, LEGACY_MAX_XP)).copyOnDeath()
     );
 
     private MiningSkill() {
