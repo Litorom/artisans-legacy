@@ -27,5 +27,7 @@
   "perk.artisanslegacy.excavation_i": "Excavation I",
   "perk.artisanslegacy.excavation_i.description": "Increased mining speed and reduced durability usage.",
   "perk.artisanslegacy.exceptional_extraction": "Exceptional Extraction",
-  "perk.artisanslegacy.exceptional_extraction.description": "Unlocks the ability to extract Epic rarity materials."
+  "perk.artisanslegacy.exceptional_extraction.description": "Unlocks the ability to extract Epic rarity materials.",
+  "key.categories.artisanslegacy": "Artisan's Legacy",
+  "key.artisanslegacy.skill_tree": "Open Skill Tree"
 }

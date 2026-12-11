@@ -1,5 +1,7 @@
 package artisanslegacy.client;
 
+import artisanslegacy.client.keybind.KeybindRegistry;
+import artisanslegacy.client.keybind.Keybinds;
 import artisanslegacy.client.prospecting.ProspectingHandler;
 import artisanslegacy.client.prospecting.ProspectingHud;
 import artisanslegacy.core.materials.MaterialDefaults;
@@ -113,14 +115,7 @@ public final class ArtisansLegacyClient implements ClientModInitializer {
                 ProspectingHud::render
         );
 
-        // TODO: Skill tree UI
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player != null && client.screen == null) {
-                if (GLFW.glfwGetKey(client.getWindow().getWindow(),
-                        GLFW.GLFW_KEY_K) == GLFW.GLFW_PRESS) {
-                    client.setScreen(new SkillTreeScreen());
-                }
-            }
-        });
+        Keybinds.initialize();
+        KeybindRegistry.initialize();
     }
 }

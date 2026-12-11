@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "CSC",
+    " R "
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:copper_ingot",
+    "S": "minecraft:spyglass",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "artisanslegacy:prospecting_lens",
+    "count": 1
+  }
+}
