@@ -11,6 +11,8 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.HashSet;
@@ -84,6 +86,12 @@ public class PerkProgression {
             ServerPlayer player, ResourceLocation perkId
     ) {
         if (!canPurchase(player, perkId)) {
+            player.playNotifySound(
+                    SoundEvents.UI_BUTTON_CLICK.value(),
+                    SoundSource.PLAYERS,
+                    0.7F,
+                    0.5F
+            );
             return false;
         }
 
@@ -98,6 +106,13 @@ public class PerkProgression {
 
         player.setAttached(
                 OWNED_PERKS, Set.copyOf(owned)
+        );
+
+        player.playNotifySound(
+                SoundEvents.PLAYER_LEVELUP,
+                SoundSource.PLAYERS,
+                0.7F,
+                1.2F
         );
 
         return true;

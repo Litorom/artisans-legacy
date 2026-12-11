@@ -9,8 +9,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
@@ -581,6 +583,19 @@ public class SkillTreeScreen extends Screen {
     ) {
         if (button == 0) {
             SkillNode node = getNodeAt(mouseX, mouseY);
+
+            if (node != null && node.unlocked()) {
+                if (minecraft != null) {
+                    minecraft.getSoundManager().play(
+                            SimpleSoundInstance.forUI(
+                                    SoundEvents.UI_BUTTON_CLICK.value(),
+                                    1.0F
+                            )
+                    );
+                }
+
+                return true;
+            }
 
             if (node != null
                     && !node.unlocked()
